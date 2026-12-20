@@ -42,12 +42,38 @@
 @layer components {
   .atelier {
     --sky-height: calc(var(--header-height) + clamp(3.5rem, 7vw, 8rem));
+    --desk-fade: clamp(1.25rem, 3vw, 3rem);
     margin-top: calc(-1.5rem - var(--header-height));
+    color: #000e;
+    mask-image: linear-gradient(
+      to top,
+      transparent,
+      currentColor var(--desk-fade),
+      black calc(2 * var(--desk-fade))
+    );
+  }
+
+  .dark .atelier {
+    color: #000b;
   }
 
   .atelier-layer {
     scale: 1.035;
     transform-origin: center var(--sky-height);
+  }
+
+  .atelier-layer::after {
+    content: '';
+    display: block;
+    position: relative;
+    /* Cover the bottom three rows of the 480px-wide pixel art. */
+    margin-top: -0.68%;
+    height: var(--desk-fade);
+    background: linear-gradient(#9e4e4b, #eb976c 47%, #ffeaba 90%);
+  }
+
+  .atelier-night::after {
+    background: linear-gradient(to right, #524365 50%, #9e4e4b 56% 92%, #524365 96%);
   }
 
   header:has(+ main .atelier) .header-backdrop {
@@ -78,6 +104,10 @@
 
     body [class*='dark:text-']:not(:hover) {
       transition: color var(--theme-duration) steps(2, jump-none);
+    }
+
+    .atelier {
+      transition: color var(--theme-duration) cubic-bezier(0.78, 0, 0.22, 1);
     }
 
     .atelier-night {
