@@ -17,6 +17,7 @@ const ThemeSwitch = () => {
   return (
     <button
       aria-label="Toggle Dark Mode"
+      className="-mx-2 -my-2.5 touch-manipulation p-2.5 sm:m-0 sm:p-0"
       onClick={() => setTheme(theme === 'dark' || resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
       <svg

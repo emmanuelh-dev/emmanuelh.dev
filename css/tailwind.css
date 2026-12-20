@@ -43,7 +43,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     :root {
-      --theme-duration: 1.5s;
+      --theme-duration: 1s;
     }
 
     body,
@@ -58,7 +58,11 @@
       transition: color var(--theme-duration) steps(2, jump-none);
     }
 
-    @supports (mask-image: linear-gradient(black, transparent)) {
+    .atelier-night {
+      transition: opacity var(--theme-duration) cubic-bezier(0.78, 0, 0.22, 1);
+    }
+
+    @supports (mask-image: radial-gradient(black, transparent)) {
       .atelier-night {
         opacity: 1;
         mask-image: radial-gradient(ellipse 110% 60% at 50% 100%, transparent 65%, black 100%);
