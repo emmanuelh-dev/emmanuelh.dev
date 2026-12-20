@@ -20,7 +20,7 @@ const Header = () => {
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"
-        className="group flex items-center font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.055em] min-[390px]:text-lg sm:text-2xl"
+        className="group flex items-center font-[family-name:var(--font-pixel)] text-[1.25rem] leading-none min-[390px]:text-[1.4rem] sm:text-[2rem]"
       >
         <Image
           src="/static/favicons/emmanuel.svg"
