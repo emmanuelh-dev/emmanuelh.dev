@@ -40,7 +40,16 @@ export default async function Page({ params: { locale } }: PageProps) {
       url: siteMetadata.siteUrl,
       jobTitle: t('role'),
       sameAs: [siteMetadata.github],
-      knowsAbout: ['Go', 'Next.js', 'Traccar', 'PostgreSQL', 'GPS'],
+      knowsAbout: [
+        'Applied AI',
+        'Automation',
+        'DevOps',
+        'Python',
+        'Go',
+        'TypeScript',
+        'Traccar',
+        'GPS',
+      ],
     },
   }
 
@@ -86,6 +95,11 @@ export default async function Page({ params: { locale } }: PageProps) {
           <FiGithub aria-hidden /> GitHub <FiArrowUpRight aria-hidden />
         </a>
       </div>
+      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+        {t('specialties')}
+        <span className="hidden sm:inline"> | </span>
+        <span className="block sm:inline">{t('stack')}</span>
+      </p>
       <div className="mt-12 grid items-start gap-16 md:grid-cols-[1fr_1.15fr] md:gap-12 lg:mt-16 lg:gap-24">
         <section
           id="videos"
@@ -139,12 +153,12 @@ export default async function Page({ params: { locale } }: PageProps) {
           </Link>
         </div>
         <ul className="mt-8 grid gap-10 md:grid-cols-3">
-          {experience[locale].map((item) => (
+          {experience[locale].slice(0, 3).map((item) => (
             <li key={item.title}>
               <h3 className="font-[family-name:var(--font-pixel)] text-[1.75rem] leading-none">
                 {item.title}
               </h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">{item.job}</p>
+              <p className="mt-1 text-slate-600 dark:text-slate-300">{item.job.split(' · ')[0]}</p>
               <p className="mt-2 font-mono text-[13px] text-slate-600 dark:text-slate-400">
                 {item.date}
               </p>

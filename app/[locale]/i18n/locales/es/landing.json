@@ -1,5 +1,7 @@
 {
-  "role": "Desarrollador de software",
+  "role": "Ingeniero de software",
+  "specialties": "IA aplicada, automatización y DevOps",
+  "stack": "Python · Go · TypeScript",
   "experience": "Experiencia",
   "history": "Ver trayectoria",
   "title": "¿Por qué Dario Amodei dejó OpenAI y fundó Anthropic?",
@@ -7,5 +9,5 @@
   "work": "Mis proyectos",
   "video": "BysMax",
   "contact": "¿Platicamos?",
-  "intro": "Si estás armando algo con Traccar, tienes una duda sobre el código o quieres proponerme una historia para BysMax, escríbeme."
+  "intro": "¿Qué tarea repite tu equipo todos los días? Cuéntame cómo la hacen y qué herramientas usan. Podemos ver dónde conviene automatizar y si hace falta IA."
 }

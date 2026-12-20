@@ -13,14 +13,18 @@ export default function ExperienceCard({
     <section className="py-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-[family-name:var(--font-pixel)] text-[2rem] leading-none">
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-primary-500 dark:hover:text-primary-400"
-          >
-            {title} <FiArrowUpRight aria-hidden className="inline h-5 w-5" />
-          </a>
+          {link ? (
+            <a
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary-500 dark:hover:text-primary-400"
+            >
+              {title} <FiArrowUpRight aria-hidden className="inline h-5 w-5" />
+            </a>
+          ) : (
+            title
+          )}
         </h2>
         <span className="font-mono text-sm text-primary-500 dark:text-primary-400">{date}</span>
       </div>

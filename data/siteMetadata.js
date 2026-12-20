@@ -4,7 +4,7 @@ const siteMetadata = {
   author: 'Emmanuel Díaz Leal Hernández',
   headerTitle: 'emmanuelh.dev',
   description:
-    'Proyectos en Go y Next.js para rastreo GPS, cobros con Traccar y monitoreo de servidores. También cuento historias de tecnología en el canal BysMax.',
+    'Ingeniero de software enfocado en IA aplicada, automatización y DevOps con Python, Go y TypeScript. Software de rastreo GPS, SaaS y logística.',
   language: 'es',
   theme: 'light',
   siteUrl: 'https://www.emmanuelh.dev',

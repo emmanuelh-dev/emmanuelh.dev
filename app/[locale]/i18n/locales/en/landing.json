@@ -1,5 +1,7 @@
 {
-  "role": "Software Developer",
+  "role": "Software Engineer",
+  "specialties": "Applied AI, Automation & DevOps",
+  "stack": "Python · Go · TypeScript",
   "experience": "Experience",
   "history": "View work history",
   "title": "Why did Dario Amodei leave OpenAI to start Anthropic?",
@@ -7,5 +9,5 @@
   "work": "My projects",
   "video": "BysMax (ES)",
   "contact": "Get in touch",
-  "intro": "If you’re building something with Traccar, have a question about the code or want to suggest a story for BysMax, send me an email."
+  "intro": "What task does your team repeat every day? Tell me how you do it and which tools you use. We can see where automation makes sense and whether AI is needed."
 }
