@@ -10,6 +10,7 @@ type SocialProps = {
 
 export function generateMetadata({ params: { locale } }: SocialProps) {
   return genPageMetadata({
+    path: '/social',
     title: locale === 'es' ? 'Redes y videos' : 'Social profiles and videos',
     params: { locale },
   })

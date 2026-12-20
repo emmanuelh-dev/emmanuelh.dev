@@ -11,7 +11,12 @@ interface PageProps {
 }
 export async function generateMetadata({ params }: PageProps) {
   const { t } = await createTranslation(params.locale, 'experience')
-  return genPageMetadata({ params, title: t('title'), description: t('description') })
+  return genPageMetadata({
+    path: '/experience',
+    params,
+    title: t('title'),
+    description: t('description'),
+  })
 }
 const Experience = async ({ params }: PageProps) => {
   const { locale } = params

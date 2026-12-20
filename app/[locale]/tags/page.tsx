@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import Tag from '@/components/tag'
 import tagData from 'app/[locale]/tag-data.json' with { type: 'json' }
 import { genPageMetadata } from 'app/[locale]/seo'
-import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
 
 type TagsProps = {
@@ -10,10 +9,13 @@ type TagsProps = {
 }
 
 export async function generateMetadata({ params: { locale } }: TagsProps): Promise<Metadata> {
-  const { t } = await createTranslation(locale, 'SEO')
   return genPageMetadata({
-    title: 'Tags',
-    description: t('tags'),
+    path: '/tags',
+    title: locale === 'es' ? 'Etiquetas' : 'Tags',
+    description:
+      locale === 'es'
+        ? 'Temas del blog de desarrollo de software, desde equipos GPS hasta aplicaciones web.'
+        : 'Software development blog topics, from GitHub to web applications.',
     params: { locale: locale },
   })
 }
@@ -28,7 +30,7 @@ export default function Page({ params: { locale } }: TagsProps) {
       <div className="flex flex-col items-start justify-start divide-y divide-gray-200 dark:divide-gray-700 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0">
         <div className="space-x-2 pb-8 pt-6 md:space-y-5">
           <h1 className="text-heading-400 dark:text-heading-400 text-3xl font-extrabold leading-9 tracking-tight sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14">
-            Tags
+            {locale === 'es' ? 'Etiquetas' : 'Tags'}
           </h1>
         </div>
         <div className="flex max-w-lg flex-wrap">

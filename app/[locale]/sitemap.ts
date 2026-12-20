@@ -1,12 +1,11 @@
 import { MetadataRoute } from 'next'
 import { allBlogs } from 'contentlayer/generated'
-import siteMetadata from '@/data/siteMetadata'
-import { fallbackLng } from './i18n/locales'
+import { publicUrl } from './seo'
 import { locales } from './i18n/settings'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) => {
-    const base = siteMetadata.siteUrl + (locale === fallbackLng ? '' : '/' + locale)
+    const base = publicUrl(locale)
     const pages = ['', '/projects', '/experience', '/blog', '/tags', '/social']
     const posts = allBlogs.filter((post) => !post.draft && post.language === locale)
     return [

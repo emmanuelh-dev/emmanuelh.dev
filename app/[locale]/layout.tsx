@@ -8,6 +8,7 @@ import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/navigation/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle, maindescription } from '@/data/localeMetadata'
+import { publicUrl } from './seo'
 import { Metadata } from 'next'
 import { dir } from 'i18next'
 import { LocaleTypes, locales } from './i18n/settings'
@@ -49,12 +50,11 @@ export function generateMetadata({
       title,
       description,
       images,
-      url: './',
+      url: publicUrl(locale),
       siteName: siteMetadata.headerTitle,
       locale: locale === 'es' ? 'es_MX' : 'en_US',
       type: 'website',
     },
-    alternates: { canonical: './' },
     twitter: { card: 'summary_large_image', title, description, images },
     robots: {
       index: true,

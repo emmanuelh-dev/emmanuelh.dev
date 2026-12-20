@@ -11,6 +11,7 @@ type BlogPageProps = {
 
 export function generateMetadata({ params: { locale } }: BlogPageProps) {
   return genPageMetadata({
+    path: '/blog',
     title: locale === 'es' ? 'Blog de desarrollo de software' : 'Software development blog',
     description:
       locale === 'es'

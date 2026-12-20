@@ -1,5 +1,6 @@
 import 'css/prism.css'
 import 'katex/dist/katex.css'
+import { publicUrl } from '../../seo'
 import { Metadata } from 'next'
 import { components } from '@/components/mdxcomponents'
 import { MDXLayoutRenderer } from 'pliny/mdx-components'
@@ -21,6 +22,7 @@ export async function generateMetadata({
   if (!post) {
     return
   }
+  const url = publicUrl(locale, '/blog/' + dslug)
   const publishedAt = new Date(post.date).toISOString()
   const modifiedAt = new Date(post.lastmod || post.date).toISOString()
   let imageList = [`/static/images/portfolio-${locale}.png`]
@@ -35,6 +37,7 @@ export async function generateMetadata({
 
   return {
     title: post.title,
+    alternates: { canonical: url },
     description: post.summary,
     openGraph: {
       title: post.title,
@@ -44,7 +47,7 @@ export async function generateMetadata({
       type: 'article',
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,
-      url: './',
+      url,
       images: ogImages,
       authors: [siteMetadata.author],
     },
@@ -77,7 +80,7 @@ export default async function Page({ params: { slug, locale } }: BlogPageProps) 
 
   const jsonLd = {
     ...post.structuredData,
-    url: siteMetadata.siteUrl + (locale === 'es' ? '' : '/' + locale) + '/blog/' + dslug,
+    url: publicUrl(locale, '/blog/' + dslug),
     author: { '@type': 'Person', name: siteMetadata.author },
   }
 

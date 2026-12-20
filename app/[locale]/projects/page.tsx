@@ -6,6 +6,7 @@ type Props = { params: { locale: LocaleTypes } }
 
 export function generateMetadata({ params }: Props) {
   return genPageMetadata({
+    path: '/projects',
     params,
     title: params.locale === 'es' ? 'Proyectos de software' : 'Software projects',
     description:

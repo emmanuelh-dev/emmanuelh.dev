@@ -23,6 +23,7 @@ export async function generateMetadata({
   const { t } = await createTranslation(locale, 'about')
 
   return genPageMetadata({
+    path: '/about/' + authorSlug,
     title: `${t('about')} ${author.name}`,
     params: { locale: locale },
   })
