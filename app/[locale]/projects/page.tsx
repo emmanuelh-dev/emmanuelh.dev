@@ -18,8 +18,8 @@ export function generateMetadata({ params }: Props) {
 
 export default function ProjectsPage({ params: { locale } }: Props) {
   return (
-    <div className="mx-auto max-w-3xl py-10">
-      <h1 className="mb-8 text-4xl font-bold tracking-tight">
+    <div className="mx-auto max-w-3xl">
+      <h1 className="page-title">
         {locale === 'es' ? 'Proyectos de software' : 'Software projects'}
       </h1>
       <ProjectList locale={locale} standalone />

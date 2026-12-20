@@ -20,9 +20,9 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
   return { alternates: { canonical: languages[locale], languages } }
 }
 
-const accent = 'hover:text-[#b73616] dark:hover:text-orange-300'
+const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
-  'flex items-center justify-between gap-2 border-b-2 border-current pb-2 font-mono text-sm font-bold tracking-tight'
+  'flex items-center justify-between gap-2 border-b-2 border-primary-500 dark:border-primary-400 pb-2 font-mono text-sm font-bold tracking-tight'
 export default async function Page({ params: { locale } }: PageProps) {
   const { t } = await createTranslation(locale, 'landing')
   const base = locale === fallbackLng ? '' : '/' + locale
@@ -51,7 +51,7 @@ export default async function Page({ params: { locale } }: PageProps) {
       <Image
         priority
         unoptimized
-        src="/static/images/atelier.png"
+        src="/static/images/atelier.png?v=blue"
         width={480}
         height={96}
         alt=""
@@ -62,7 +62,7 @@ export default async function Page({ params: { locale } }: PageProps) {
           <span className="font-[family-name:var(--font-display)] text-xl font-extrabold leading-tight tracking-[-0.04em] sm:text-2xl">
             {siteMetadata.author}
           </span>
-          <span className="text-sm text-stone-600 dark:text-stone-300 sm:text-base">
+          <span className="text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             {t('role')}
           </span>
         </h1>
@@ -87,16 +87,16 @@ export default async function Page({ params: { locale } }: PageProps) {
           >
             <span className={label}>
               <span>{t('video')} · 18:19</span>
-              <span className="inline-flex items-center gap-1 font-sans font-bold text-[#b73616] group-hover:underline dark:text-orange-300">
+              <span className="inline-flex items-center gap-1 font-sans font-bold text-primary-500 group-hover:underline dark:text-primary-400">
                 {t('watch')} <FiArrowUpRight className="h-4 w-4" aria-hidden />
               </span>
             </span>
             <Image
               priority
-              src="/static/images/videos/lizF3FnD6c4.jpg"
+              src="/static/images/videos/lizF3FnD6c4.jpg?v=c"
               alt=""
-              width={1280}
-              height={720}
+              width={1664}
+              height={936}
               sizes="(min-width: 1200px) 560px, (min-width: 768px) 49vw, 100vw"
               className="mt-6 aspect-video w-full"
             />
@@ -123,7 +123,7 @@ export default async function Page({ params: { locale } }: PageProps) {
         {experience[locale].map((item) => (
           <div
             key={item.title}
-            className="grid items-center gap-1 border-b border-stone-300 py-5 dark:border-stone-700 md:grid-cols-[1.3fr_1fr_auto]"
+            className="grid items-center gap-1 border-b border-slate-300 py-5 dark:border-slate-700 md:grid-cols-[1.3fr_1fr_auto]"
           >
             <h3 className="text-lg font-semibold">{item.title}</h3>
             <p>{item.job}</p>

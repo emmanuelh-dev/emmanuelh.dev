@@ -922,8 +922,15 @@ module.exports = {
         },
       },
       colors: {
-        primary: colors.pink,
-        gray: colors.gray,
+        primary: {
+          ...colors.blue,
+          50: '#f5f8ff',
+          400: '#86bcff',
+          500: '#1052BA',
+          600: '#0c4296',
+          950: '#080f20',
+        },
+        gray: colors.slate,
       },
       typography: ({ theme }) => ({
         DEFAULT: {
@@ -933,7 +940,7 @@ module.exports = {
               '&:hover': {
                 color: `${theme('colors.primary.600')}`,
               },
-              code: { color: theme('colors.primary.400') },
+              code: { color: theme('colors.primary.600') },
             },
             'h1,h2': {
               fontWeight: '700',
@@ -943,15 +950,16 @@ module.exports = {
               fontWeight: '600',
             },
             code: {
-              color: theme('colors.indigo.500'),
+              color: theme('colors.primary.600'),
             },
           },
           invert: {
             css: {
+              code: { color: theme('colors.primary.300') },
               a: {
-                color: theme('colors.primary.500'),
+                color: theme('colors.primary.400'),
                 '&:hover': {
-                  color: `${theme('colors.primary.400')}`,
+                  color: theme('colors.primary.200'),
                 },
                 code: { color: theme('colors.primary.400') },
               },
@@ -978,8 +986,5 @@ module.exports = {
       },
     },
   },
-  plugins: [
-    require('@tailwindcss/forms'),
-    require('@tailwindcss/typography'),
-  ],
+  plugins: [require('@tailwindcss/forms'), require('@tailwindcss/typography')],
 }

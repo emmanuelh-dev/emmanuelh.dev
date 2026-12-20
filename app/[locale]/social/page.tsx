@@ -22,8 +22,8 @@ export default async function Page({ params: { locale } }: SocialProps) {
     ['github', 'linkedin', 'instagram'].includes(icon || '')
   )
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="mb-6 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">
+    <div className="mx-auto max-w-3xl">
+      <h1 className="page-title">
         {locale === 'es' ? 'Redes y videos' : 'Social profiles and videos'}
       </h1>
       <a
@@ -33,7 +33,7 @@ export default async function Page({ params: { locale } }: SocialProps) {
         rel="noopener noreferrer"
       >
         {t('title')}
-        <span className="mt-2 flex items-center gap-2 text-base text-blue-700 dark:text-blue-400">
+        <span className="mt-2 flex items-center gap-2 text-base text-primary-500 dark:text-primary-400">
           {t('watch')} <FiArrowUpRight aria-hidden />
         </span>
       </a>

@@ -59,7 +59,7 @@ const MobileNav = () => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-8 w-8 text-neutral-900 dark:text-gray-100"
+          className="h-8 w-8 text-slate-950 dark:text-slate-100"
         >
           <path
             fillRule="evenodd"
@@ -69,7 +69,7 @@ const MobileNav = () => {
         </svg>
       </button>
       <div
-        className={`fixed left-0 top-0 z-10 my-auto h-full w-full transform overflow-y-auto bg-white opacity-95 duration-300 ease-in-out dark:bg-black dark:opacity-[0.98] ${
+        className={`fixed left-0 top-0 z-10 my-auto h-full w-full transform overflow-y-auto bg-primary-50 duration-300 ease-in-out dark:bg-primary-950 ${
           navShow ? 'translate-x-0' : 'invisible translate-x-full'
         }`}
       >
@@ -82,7 +82,7 @@ const MobileNav = () => {
             <svg
               viewBox="0 0 20 20"
               fill="currentColor"
-              className="text-neutral-900 dark:text-gray-100"
+              className="text-slate-950 dark:text-slate-100"
             >
               <path
                 fillRule="evenodd"
@@ -97,7 +97,7 @@ const MobileNav = () => {
             <div key={link.title} className="px-12 py-4">
               <Link
                 href={link.href}
-                className="text-2xl font-bold tracking-widest text-neutral-900 dark:text-gray-100"
+                className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-100"
                 onClick={onToggleNav}
               >
                 {link.title}
@@ -109,7 +109,7 @@ const MobileNav = () => {
               <button
                 type="button"
                 aria-expanded={accordionOpen}
-                className="flex cursor-pointer items-center justify-between px-12 py-4 text-2xl font-bold tracking-widest text-neutral-900 dark:text-gray-100"
+                className="flex cursor-pointer items-center justify-between px-12 py-4 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-100"
                 onClick={toggleAccordion}
               >
                 <span>{t('about')}</span>
@@ -149,7 +149,7 @@ const MobileNav = () => {
                         <Link
                           href={`/${locale}/about/${slug}`}
                           onClick={onToggleNav}
-                          className="text-xl font-bold tracking-widest text-neutral-900 dark:text-gray-100"
+                          className="text-xl font-bold tracking-tight text-slate-950 dark:text-slate-100"
                         >
                           {name}
                         </Link>

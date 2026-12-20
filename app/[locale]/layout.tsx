@@ -87,11 +87,11 @@ export default function RootLayout({
       <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />
       <link rel="icon" type="image/svg+xml" href="/static/favicons/emmanuel.svg" />
       <link rel="manifest" href="/static/favicons/site.webmanifest" />
-      <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7ef" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17151c" />
+      <meta name="msapplication-TileColor" content="#1052BA" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f8ff" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080f20" />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
-      <body className="bg-[#faf7ef] pl-[calc(100vw-100%)] text-[#201b23] antialiased dark:bg-[#17151c] dark:text-[#fcf7ec]">
+      <body className="bg-primary-50 pl-[calc(100vw-100%)] text-slate-950 antialiased dark:bg-primary-950 dark:text-slate-100">
         <TwSizeIndicator />
         <ThemeProviders>
           <SectionContainer>

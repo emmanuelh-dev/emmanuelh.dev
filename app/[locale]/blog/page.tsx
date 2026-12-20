@@ -26,9 +26,7 @@ export default function BlogPage({ params: { locale } }: BlogPageProps) {
   const base = locale === fallbackLng ? '' : '/' + locale
   return (
     <div className="mx-auto max-w-3xl pb-12">
-      <h1 className="mb-6 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">
-        Blog
-      </h1>
+      <h1 className="page-title">Blog</h1>
       <ul className="divide-y divide-slate-200 dark:divide-slate-800">
         {posts.map((post) => (
           <li key={post.slug} className="py-5">
@@ -41,9 +39,9 @@ export default function BlogPage({ params: { locale } }: BlogPageProps) {
                 timeZone: 'UTC',
               })}
             </time>
-            <h2 className="mt-1 text-xl font-semibold">
+            <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
               <Link
-                className="hover:text-blue-700 hover:underline dark:hover:text-blue-400"
+                className="hover:text-primary-500 hover:underline dark:hover:text-primary-400"
                 href={base + '/blog/' + post.slug}
               >
                 {post.title}

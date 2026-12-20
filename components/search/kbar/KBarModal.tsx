@@ -84,7 +84,7 @@ export const KBarModal: React.FC<KBarModalProps> = ({ actions, isLoading }) => {
           <KBarAnimator className="w-full max-w-xl">
             <div
               style={{ zIndex: '100' }}
-              className="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-[#1c1c1c]"
+              className="overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 dark:border-gray-800 dark:bg-primary-950"
             >
               <div className="flex items-center space-x-4 p-4">
                 <span className="block w-5">

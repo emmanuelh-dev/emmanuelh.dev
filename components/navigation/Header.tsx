@@ -16,7 +16,7 @@ const Header = () => {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-[#faf7ef] dark:bg-[#17151c] md:h-20">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-primary-50 dark:bg-primary-950 md:h-20">
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"
@@ -27,10 +27,10 @@ const Header = () => {
           width={48}
           height={34}
           alt=""
-          className="mr-2 w-8 dark:bg-orange-200 dark:p-1 sm:mr-3 sm:w-10"
+          className="mr-2 w-8 dark:bg-primary-200 dark:p-1 sm:mr-3 sm:w-10"
         />
         <span className="hidden min-[365px]:inline">
-          emmanuelh<span className="text-[#b73616] dark:text-orange-300">.dev</span>
+          emmanuelh<span className="text-primary-500 dark:text-primary-400">.dev</span>
         </span>
       </Link>
       <nav className="hidden gap-7 text-[15px] font-medium lg:flex">
@@ -41,7 +41,7 @@ const Header = () => {
               pathname === home.href && href.includes('#') ? href.slice(home.href.length) : href
             }
             aria-current={pathname === href ? 'page' : undefined}
-            className="py-2 text-stone-700 hover:text-[#b73616] aria-[current=page]:text-[#b73616] dark:text-stone-200 dark:hover:text-orange-300 dark:aria-[current=page]:text-orange-300"
+            className="py-2 text-slate-700 hover:text-primary-500 aria-[current=page]:text-primary-500 dark:text-slate-200 dark:hover:text-primary-400 dark:aria-[current=page]:text-primary-400"
           >
             {title}
           </Link>
