@@ -6,7 +6,7 @@ const siteMetadata = {
   description:
     'Ingeniero de software enfocado en IA aplicada, automatización y DevOps con Python, Go y TypeScript. Software de rastreo GPS, SaaS y logística.',
   language: 'es',
-  theme: 'light',
+  theme: 'system',
   siteUrl: 'https://www.emmanuelh.dev',
   siteRepo: 'https://github.com/emmanuelh-dev/emmanuelh.dev',
   siteLogo: '/static/favicons/emmanuel.svg',
