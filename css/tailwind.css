@@ -33,7 +33,40 @@
 }
 
 @layer components {
+  .atelier-night {
+    opacity: 0;
+  }
+
+  .dark .atelier-night {
+    opacity: 1;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    body,
+    header {
+      transition:
+        color 450ms,
+        background-color 450ms;
+    }
+
+    [class*='dark:text-']:not(:hover) {
+      transition: color 450ms;
+    }
+
+    @supports (mask-image: linear-gradient(black, transparent)) {
+      .atelier-night {
+        opacity: 1;
+        mask-image: radial-gradient(ellipse 110% 60% at 50% 100%, transparent 65%, black 100%);
+        mask-size: 100% 400%;
+        mask-position: center bottom;
+        transition: mask-position 1.5s linear;
+      }
+
+      .dark .atelier-night {
+        mask-position: center top;
+      }
+    }
+
     .cat-logo {
       animation: cat-nod 420ms steps(3);
     }

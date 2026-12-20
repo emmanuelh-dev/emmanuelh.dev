@@ -24,7 +24,7 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
 }
 
 const scene =
-  'h-auto min-h-[min(33vw,132px)] w-full origin-top scale-[1.035] object-cover object-[94%_center] [image-rendering:pixelated]'
+  'col-start-1 row-start-1 h-auto min-h-[min(33vw,132px)] w-full origin-top scale-[1.035] object-cover object-[94%_center] [image-rendering:pixelated]'
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
   'flex items-center justify-between gap-2 text-sm font-semibold text-primary-500 dark:text-primary-400'
@@ -62,7 +62,7 @@ export default async function Page({ params: { locale } }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
       />
-      <div className="mx-[calc(50%_-_50cqw)] -mt-6 overflow-hidden">
+      <div className="mx-[calc(50%_-_50cqw)] -mt-6 grid overflow-hidden">
         <Image
           priority
           unoptimized
@@ -71,7 +71,7 @@ export default async function Page({ params: { locale } }: PageProps) {
           height={96}
           alt=""
           sizes="100vw"
-          className={`${scene} dark:hidden`}
+          className={scene}
         />
         <Image
           priority
@@ -81,7 +81,7 @@ export default async function Page({ params: { locale } }: PageProps) {
           height={96}
           alt=""
           sizes="100vw"
-          className={`${scene} hidden dark:block`}
+          className={`${scene} atelier-night`}
         />
       </div>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-2 md:mt-8">
