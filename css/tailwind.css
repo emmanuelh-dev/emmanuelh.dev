@@ -58,6 +58,9 @@
   }
 
   .atelier-layer {
+    --cloud-edge: #ffd77d;
+    --cloud-reflection: #ffbf72;
+    --cloud-mist: #ffda82;
     scale: 1.035;
     transform-origin: center var(--sky-height);
   }
@@ -83,6 +86,9 @@
   }
 
   .atelier-night {
+    --cloud-edge: #77bcfa;
+    --cloud-reflection: #649dea;
+    --cloud-mist: #b8e5ff;
     opacity: 0;
   }
 
@@ -139,12 +145,118 @@
       }
     }
 
+    .atelier-clouds {
+      animation: cloud-drift 240s steps(480) infinite;
+    }
+
+    .atelier-clouds-low {
+      animation-duration: 160s;
+    }
+
+    .atelier-birds {
+      animation: cloud-drift 48s steps(480) infinite;
+    }
+
+    .atelier-birds g {
+      animation: glide 12s steps(6) infinite alternate;
+    }
+
+    .bird-wings {
+      animation: flap 1.2s step-end infinite;
+    }
+
+    .bird-wings:last-child {
+      animation-delay: -0.5s;
+    }
+
+    .coffee-steam use {
+      animation: steam-rise 3.6s steps(12) infinite;
+    }
+
+    .coffee-steam use:last-child {
+      animation-delay: -1.8s;
+    }
+
+    .code-typing {
+      animation: type-line 6s steps(8) -1.2s infinite;
+    }
+
+    .code-cursor {
+      animation: cursor-blink 1s step-end infinite;
+    }
+
     .cat-logo {
       animation: cat-nod 420ms steps(3);
     }
 
     .dark .cat-logo {
       animation-name: cat-nod-night;
+    }
+  }
+
+  @keyframes cloud-drift {
+    to {
+      transform: translateX(480px);
+    }
+  }
+
+  @keyframes glide {
+    to {
+      translate: 0 -6px;
+    }
+  }
+
+  @keyframes flap {
+    40%,
+    75% {
+      transform: translateY(1px);
+    }
+    55% {
+      transform: translateY(2px);
+    }
+    90% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes steam-rise {
+    from {
+      opacity: 0;
+    }
+    25%,
+    50% {
+      opacity: 0.95;
+    }
+    to {
+      opacity: 0;
+      transform: translate(-2px, -12px);
+    }
+  }
+
+  @keyframes type-line {
+    0%,
+    8% {
+      transform: translateX(0);
+    }
+    25%,
+    32% {
+      transform: translateX(8px);
+      animation-timing-function: steps(6);
+    }
+    44%,
+    52% {
+      transform: translateX(14px);
+    }
+    70%,
+    94% {
+      transform: translateX(22px);
+      animation-timing-function: steps(22);
+    }
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
     }
   }
 
