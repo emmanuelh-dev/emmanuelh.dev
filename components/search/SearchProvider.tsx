@@ -4,7 +4,7 @@ import { ReactNode } from 'react'
 import { KBarSearchProvider } from './kbar'
 import { useParams, useRouter } from 'next/navigation'
 import siteMetadata from '@/data/siteMetadata'
-import { Authors, allAuthors } from 'contentlayer/generated'
+import type { NavAuthor } from '@/components/navigation/MobileNav'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import { Blog } from 'contentlayer/generated'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
@@ -13,16 +13,13 @@ import { HomeIcon, BlogIcon, TagsIcon, ProjectsIcon, AboutIcon } from './icons'
 
 interface SearchProviderProps {
   children: ReactNode
+  authors: NavAuthor[]
 }
 
-export const SearchProvider = ({ children }: SearchProviderProps) => {
+export const SearchProvider = ({ children, authors }: SearchProviderProps) => {
   const locale = useParams()?.locale as LocaleTypes
   const { t } = useTranslation(locale, 'common')
   const router = useRouter()
-  const authors = allAuthors
-    .filter((a) => a.language === locale)
-    .sort((a, b) => (a.default === b.default ? 0 : a.default ? -1 : 1)) as Authors[]
-
   const authorSearchItems = authors.map((author) => {
     const { name, slug } = author
     return {

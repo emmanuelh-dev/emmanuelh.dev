@@ -9,6 +9,9 @@ import { featuredVideoUrl } from '@/data/socialLinksData'
 import siteMetadata from '@/data/siteMetadata'
 import { experience } from '@/data/experience'
 import ProjectList from '@/components/ProjectList'
+import atelier from '../../public/static/images/atelier.png'
+import atelierNight from '../../public/static/images/atelier-night.png'
+import dario from '../../public/static/images/videos/lizF3FnD6c4.jpg'
 
 interface PageProps {
   params: { locale: LocaleTypes }
@@ -63,19 +66,21 @@ export default async function Page({ params: { locale } }: PageProps) {
         <Image
           priority
           unoptimized
-          src="/static/images/atelier.png?v=sunset"
+          src={atelier}
           width={480}
           height={96}
           alt=""
+          sizes="100vw"
           className={`${scene} dark:hidden`}
         />
         <Image
           priority
           unoptimized
-          src="/static/images/atelier-night.png"
+          src={atelierNight}
           width={480}
           height={96}
           alt=""
+          sizes="100vw"
           className={`${scene} hidden dark:block`}
         />
       </div>
@@ -125,11 +130,11 @@ export default async function Page({ params: { locale } }: PageProps) {
             </span>
             <Image
               priority
-              src="/static/images/videos/lizF3FnD6c4.jpg?v=c"
+              src={dario}
               alt=""
               width={1664}
               height={936}
-              sizes="(min-width: 1200px) 560px, (min-width: 768px) 49vw, 100vw"
+              sizes="(min-width: 1200px) 560px, (min-width: 768px) 49vw, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
               className="mt-6 aspect-video w-full"
             />
             <h2
@@ -148,7 +153,11 @@ export default async function Page({ params: { locale } }: PageProps) {
       <section className="mt-16 md:mt-24">
         <div className={label}>
           <h2>{t('experience')}</h2>
-          <Link className="flex items-center gap-2 hover:underline" href={base + '/experience'}>
+          <Link
+            prefetch={false}
+            className="flex items-center gap-2 hover:underline"
+            href={base + '/experience'}
+          >
             {t('history')} <FiArrowRight aria-hidden />
           </Link>
         </div>

@@ -1,7 +1,11 @@
-import { AlgoliaButton } from 'pliny/search/AlgoliaButton'
+import dynamic from 'next/dynamic'
 import { KBarButton } from './KBarButton'
 import siteMetadata from '@/data/siteMetadata'
 import { SearchIcon } from './icons'
+
+const AlgoliaButton = dynamic(() =>
+  import('pliny/search/AlgoliaButton').then((mod) => mod.AlgoliaButton)
+)
 
 const SearchButton = () => {
   if (

@@ -9,8 +9,9 @@ import ThemeSwitch from '../ThemeSwitch'
 import LangSwitch from '../langswitch'
 import SearchButton from '../search/SearchButton'
 import type { LocaleTypes } from 'app/[locale]/i18n/settings'
+import type { NavAuthor } from './MobileNav'
 
-const Header = () => {
+const Header = ({ authors = [] }: { authors?: NavAuthor[] }) => {
   const { locale } = useParams<{ locale: LocaleTypes }>()
   const [home, ...links] = headerNavLinks(locale)
   const pathname = usePathname()
@@ -37,6 +38,7 @@ const Header = () => {
         {links.map(({ href, title }) => (
           <Link
             key={href}
+            prefetch={false}
             href={
               pathname === home.href && href.includes('#') ? href.slice(home.href.length) : href
             }
@@ -51,7 +53,7 @@ const Header = () => {
         <SearchButton />
         <ThemeSwitch />
         <LangSwitch />
-        <MobileNav />
+        <MobileNav authors={authors} />
       </div>
     </header>
   )

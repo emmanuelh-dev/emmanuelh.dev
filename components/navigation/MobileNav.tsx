@@ -5,11 +5,17 @@ import Image from 'next/image'
 import Link from '../mdxcomponents/Link'
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import { Authors, allAuthors } from 'contentlayer/generated'
 import { useParams } from 'next/navigation'
 import { useTranslation } from 'app/[locale]/i18n/client'
 import type { LocaleTypes } from 'app/[locale]/i18n/settings'
-import { motion } from 'framer-motion'
+
+export type NavAuthor = {
+  name: string
+  slug: string
+  avatar?: string
+  language: string
+  default?: boolean
+}
 
 export function ChevronDownIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
@@ -24,15 +30,10 @@ export function ChevronDownIcon({ className, ...props }: SVGProps<SVGSVGElement>
   )
 }
 
-const MobileNav = () => {
+const MobileNav = ({ authors }: { authors: NavAuthor[] }) => {
   const locale = useParams()?.locale as LocaleTypes
   const lang = locale || siteMetadata.language
   const { t } = useTranslation(lang, 'common')
-  const authors = allAuthors
-    .filter((a) => a.language === locale)
-    .sort((a, b) => (a.default === b.default ? 0 : a.default ? -1 : 1)) as Authors[]
-
-  const mainAuthor = allAuthors.filter((a) => a.default === true && a.language === locale)
 
   const [navShow, setNavShow] = useState<boolean>(false)
   const [accordionOpen, setAccordionOpen] = useState<boolean>(false)
@@ -97,7 +98,8 @@ const MobileNav = () => {
             <div key={link.title} className="px-12 py-4">
               <Link
                 href={link.href}
-                className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-100"
+                prefetch={false}
+                className="font-[family-name:var(--font-pixel)] text-3xl leading-none text-slate-950 dark:text-slate-100"
                 onClick={onToggleNav}
               >
                 {link.title}
@@ -109,25 +111,19 @@ const MobileNav = () => {
               <button
                 type="button"
                 aria-expanded={accordionOpen}
-                className="flex cursor-pointer items-center justify-between px-12 py-4 font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-100"
+                className="flex cursor-pointer items-center justify-between px-12 py-4 font-[family-name:var(--font-pixel)] text-3xl leading-none text-slate-950 dark:text-slate-100"
                 onClick={toggleAccordion}
               >
                 <span>{t('about')}</span>
-                <motion.span
-                  animate={{ rotate: accordionOpen ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
+                <span
+                  className={`transition-transform duration-300 ${accordionOpen ? 'rotate-180' : ''}`}
                 >
                   <ChevronDownIcon
                     className={`h-5 w-5 ${accordionOpen ? 'text-primary-500' : ''}`}
                   />
-                </motion.span>
+                </span>
               </button>
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: accordionOpen ? 'auto' : 0, opacity: accordionOpen ? 1 : 0 }}
-                transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
-                className="overflow-hidden"
-              >
+              <div className={accordionOpen ? '' : 'hidden'}>
                 {authors.map((author) => {
                   const { name, avatar, language, slug } = author
                   if (language === locale) {
@@ -158,7 +154,7 @@ const MobileNav = () => {
                   }
                   return null
                 })}
-              </motion.div>
+              </div>
             </>
           )}
         </nav>

@@ -9,7 +9,9 @@ import { useParams } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 
 import { useContactModal } from '../formspree/store'
-import { ContactModal } from '../formspree'
+import dynamic from 'next/dynamic'
+
+const ContactModal = dynamic(() => import('../formspree').then((mod) => mod.ContactModal))
 
 export default function Footer() {
   const locale = useParams()?.locale as LocaleTypes
@@ -37,7 +39,7 @@ export default function Footer() {
           <SocialIcon kind="youtube" href={siteMetadata.youtube} size={5} />
         </div>
       </footer>
-      <ContactModal />
+      {siteMetadata.formspree && <ContactModal />}
     </>
   )
 }

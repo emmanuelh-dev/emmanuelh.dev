@@ -7,14 +7,14 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 // You might need to insert additional domains in script-src if you are using external services
 const ContentSecurityPolicy = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is statichunt.com http://www.youtube.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' giscus.app analytics.umami.is https://umami.bysmax.com statichunt.com http://www.youtube.com;
   style-src 'self' 'unsafe-inline';
   img-src * blob: data: statichunt.com;
   media-src 'self' *.s3.amazonaws.com;
   connect-src * statichunt.com;
   font-src 'self';
   frame-src giscus.app https://www.youtube.com/ https://www.youtube-nocookie.com/
-`;
+`
 
 const securityHeaders = [
   // https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
@@ -47,7 +47,7 @@ const securityHeaders = [
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=()',
   },
-];
+]
 
 /**
  * @type {import('next/dist/next-server/server/config').NextConfig}
@@ -71,6 +71,18 @@ module.exports = () => {
     },
     async headers() {
       return [
+        {
+          source: '/static/:path*',
+          headers: [
+            { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=86400' },
+          ],
+        },
+        {
+          source: '/search.json',
+          headers: [
+            { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=3600' },
+          ],
+        },
         {
           source: '/(.*)',
           headers: securityHeaders,
