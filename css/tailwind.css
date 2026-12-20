@@ -41,16 +41,17 @@
 
 @layer components {
   .atelier {
+    --sky-height: calc(var(--header-height) + clamp(3.5rem, 7vw, 8rem));
     margin-top: calc(-1.5rem - var(--header-height));
   }
 
   .atelier-layer {
     scale: 1.035;
-    transform-origin: center var(--header-height);
+    transform-origin: center var(--sky-height);
   }
 
   header:has(+ main .atelier) .header-backdrop {
-    mask-image: linear-gradient(black 50%, #000d 68%, #000b 78%, #0003 92%, transparent);
+    mask-image: linear-gradient(black 50%, #000b 74%, transparent);
     mask-size: 100% 200%;
     mask-position: center bottom;
   }
