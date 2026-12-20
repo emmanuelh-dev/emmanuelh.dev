@@ -20,6 +20,8 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
   return { alternates: { canonical: languages[locale], languages } }
 }
 
+const scene =
+  'h-[clamp(132px,20vw,224px)] w-full object-cover object-[93%_center] [image-rendering:pixelated] sm:h-auto'
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
   'flex items-center justify-between gap-2 text-sm font-semibold text-primary-500 dark:text-primary-400'
@@ -55,7 +57,16 @@ export default async function Page({ params: { locale } }: PageProps) {
         width={480}
         height={96}
         alt=""
-        className="h-[clamp(132px,20vw,224px)] w-full object-cover object-[93%_center] [image-rendering:pixelated] sm:h-auto"
+        className={`${scene} dark:hidden`}
+      />
+      <Image
+        priority
+        unoptimized
+        src="/static/images/atelier-night.png"
+        width={480}
+        height={96}
+        alt=""
+        className={`${scene} hidden dark:block`}
       />
       <div className="mt-7 flex flex-wrap items-center justify-between gap-2 md:mt-8">
         <h1 className="flex flex-wrap items-baseline gap-x-5 gap-y-2">

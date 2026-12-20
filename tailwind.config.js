@@ -928,8 +928,9 @@ module.exports = {
           400: '#86bcff',
           500: '#1052BA',
           600: '#0c4296',
-          950: '#080f20',
+          950: '#17191e',
         },
+        paper: '#fffefb',
         gray: colors.slate,
       },
       typography: ({ theme }) => ({
