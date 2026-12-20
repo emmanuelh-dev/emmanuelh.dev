@@ -930,7 +930,7 @@ module.exports = {
           600: '#0c4296',
           950: '#17191e',
         },
-        paper: '#fffefb',
+        paper: '#fffcf7',
         gray: colors.slate,
       },
       typography: ({ theme }) => ({

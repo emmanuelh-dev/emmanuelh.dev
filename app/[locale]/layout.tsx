@@ -88,7 +88,7 @@ export default function RootLayout({
       <link rel="icon" type="image/svg+xml" href="/static/favicons/emmanuel.svg" />
       <link rel="manifest" href="/static/favicons/site.webmanifest" />
       <meta name="msapplication-TileColor" content="#1052BA" />
-      <meta name="theme-color" content="#fffefb" />
+      <meta name="theme-color" content="#fffcf7" />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
       <body className="bg-paper pl-[calc(100vw-100%)] text-slate-950 antialiased dark:bg-primary-950 dark:text-slate-100">
         <TwSizeIndicator />
