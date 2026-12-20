@@ -2,7 +2,8 @@ import { useState, useRef, useCallback, useMemo } from 'react'
 import { usePathname, useParams, useRouter } from 'next/navigation'
 import { useOuterClick } from '../util/useOuterClick'
 import { useTagStore } from '@/components/util/useTagStore'
-import { LocaleTypes, locales } from 'app/[locale]/i18n/settings'
+import { fallbackLng } from 'app/[locale]/i18n/locales'
+import { locales } from 'app/[locale]/i18n/settings'
 import {
   Menu,
   Transition,
@@ -24,29 +25,16 @@ const LangSwitch = () => {
   const menubarRef = useRef<HTMLDivElement>(null)
   useOuterClick(menubarRef, () => setIsMenuOpen(false))
 
-  const handleLocaleChange = useCallback(
-    (newLocale: string): string => {
-      const segments = pathname!.split('/')
-      const localeIndex = segments.findIndex((segment) => locales.includes(segment as LocaleTypes))
-      if (localeIndex !== -1) {
-        segments[localeIndex] = newLocale
-      } else {
-        segments.splice(1, 0, newLocale)
-      }
-      const newPath = segments.join('/').replace(/\/$/, '')
-      return newPath
-    },
-    [pathname]
-  )
-
   const handleLinkClick = useCallback(
     (newLocale: string) => {
       setSelectedTag('')
-      const resolvedUrl = handleLocaleChange(newLocale)
-      router.push(resolvedUrl)
+      const prefix = newLocale === fallbackLng ? '' : `/${newLocale}`
+      const route = locale === fallbackLng ? pathname : pathname.slice(locale.length + 1)
+      const resolvedUrl = prefix + (route === '/' ? '' : route) || '/'
+      router.push(resolvedUrl + window.location.search + window.location.hash)
       setIsMenuOpen(false)
     },
-    [handleLocaleChange, router, setSelectedTag]
+    [locale, pathname, router, setSelectedTag]
   )
 
   const currentLocale = useMemo(() => locale.charAt(0).toUpperCase() + locale.slice(1), [locale])

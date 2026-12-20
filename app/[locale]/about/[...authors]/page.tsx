@@ -6,7 +6,7 @@ import { coreContent } from 'pliny/utils/contentlayer'
 import { genPageMetadata } from 'app/[locale]/seo'
 import { createTranslation } from 'app/[locale]/i18n/server'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 type AboutProps = {
   params: { authors: string[]; locale: LocaleTypes }
@@ -31,8 +31,10 @@ export async function generateMetadata({
 export default async function Page({ params: { authors, locale } }: AboutProps) {
   const authorSlug = decodeURI(authors.join('/'))
   const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale) as Authors
-  const authorIndex = allAuthors.findIndex((p) => p.slug === authorSlug)
-  if (authorIndex === -1) {
+  if (!author) {
+    if (locale === 'es' && allAuthors.some((a) => a.language === 'en' && a.slug === authorSlug)) {
+      redirect(`/en/about/${authorSlug}`)
+    }
     return notFound()
   }
   const mainContent = coreContent(author)

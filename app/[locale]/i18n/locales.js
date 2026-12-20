@@ -1,4 +1,4 @@
-const fallbackLng = 'en'
-const secondLng = 'es'
+const fallbackLng = 'es'
+const secondLng = 'en'
 
 module.exports = { fallbackLng, secondLng }

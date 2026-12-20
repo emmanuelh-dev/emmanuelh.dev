@@ -4,7 +4,7 @@ type Metadata = {
 
 export const maintitle: Metadata = {
   en: 'Emanuel Diosdado Hernández | Software Developer',
-  es: 'Emanuel Diosdado Hernández | Software Developer',
+  es: 'Emanuel Diosdado Hernández | Desarrollador de software',
   fr: 'Emanuel Diosdado Hernández | Software Developer',
 }
 

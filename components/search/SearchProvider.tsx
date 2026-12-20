@@ -9,7 +9,6 @@ import { CoreContent } from 'pliny/utils/contentlayer'
 import { Blog } from 'contentlayer/generated'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { useTranslation } from 'app/[locale]/i18n/client'
-import { fallbackLng } from 'app/[locale]/i18n/locales'
 import { HomeIcon, BlogIcon, TagsIcon, ProjectsIcon, AboutIcon } from './icons'
 
 interface SearchProviderProps {
@@ -31,7 +30,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
       name: name,
       keywords: '',
       shortcut: [],
-      section: locale === fallbackLng ? 'Authors' : 'Auteurs',
+      section: locale === 'es' ? 'Autores' : 'Authors',
       perform: () => router.push(`/${locale}/about/${slug}`),
       icon: (
         <i>
@@ -49,10 +48,10 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
       : [
           {
             id: 'about',
-            name: locale === fallbackLng ? 'About' : 'À propos',
+            name: locale === 'es' ? 'Sobre mí' : 'About',
             keywords: '',
             shortcut: ['a'],
-            section: locale === fallbackLng ? 'Navigate' : 'Naviguer',
+            section: locale === 'es' ? 'Navegar' : 'Navigate',
             perform: () => router.push(`/${locale}/about`),
             icon: (
               <i>
@@ -63,7 +62,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
         ]),
   ]
   /* issue when using regular translations, this is a workaround to show how to implement section titles */
-  const navigationSection = locale === fallbackLng ? 'Navigate' : 'Naviguer'
+  const navigationSection = locale === 'es' ? 'Navegar' : 'Navigate'
   return (
     <KBarSearchProvider
       kbarConfig={{
@@ -72,7 +71,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
         defaultActions: [
           {
             id: 'home',
-            name: locale === fallbackLng ? 'Home' : 'Accueil',
+            name: locale === 'es' ? 'Inicio' : 'Home',
             keywords: '',
             shortcut: ['h'],
             section: navigationSection,
@@ -85,7 +84,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
           },
           {
             id: 'blog',
-            name: locale === fallbackLng ? 'Blog' : 'Blog',
+            name: 'Blog',
             keywords: '',
             shortcut: ['b'],
             section: navigationSection,
@@ -98,7 +97,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
           },
           {
             id: 'tags',
-            name: locale === fallbackLng ? 'Tags' : 'Tags',
+            name: locale === 'es' ? 'Etiquetas' : 'Tags',
             keywords: '',
             shortcut: ['t'],
             section: navigationSection,
@@ -111,7 +110,7 @@ export const SearchProvider = ({ children }: SearchProviderProps) => {
           },
           {
             id: 'projects',
-            name: locale === fallbackLng ? 'Projects' : 'Projets',
+            name: locale === 'es' ? 'Proyectos' : 'Projects',
             keywords: '',
             shortcut: ['p'],
             section: navigationSection,

@@ -11,7 +11,7 @@ import PostLayout from '@/layouts/PostLayout'
 import PostBanner from '@/layouts/PostBanner'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle } from '@/data/localeMetadata'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import TocBody from '@/components/sidetoc/TocBody'
@@ -122,6 +122,12 @@ export default async function Page({ params: { slug, locale } }: BlogPageProps) 
   )
   const postIndex = sortedCoreContents.findIndex((p) => p.slug === dslug)
   if (postIndex === -1) {
+    if (
+      locale === 'es' &&
+      allBlogs.some((p) => p.language === 'en' && !p.draft && p.slug === dslug)
+    ) {
+      redirect(`/en/blog/${dslug}`)
+    }
     return notFound()
   }
 

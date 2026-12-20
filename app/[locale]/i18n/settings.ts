@@ -9,7 +9,7 @@ export function getOptions(locale = fallbackLng, ns = defaultNS): InitOptions {
   return {
     debug: false,
     supportedLngs: locales,
-    fallbackLng,
+    fallbackLng: 'en',
     lng: locale,
     fallbackNS: defaultNS,
     defaultNS,

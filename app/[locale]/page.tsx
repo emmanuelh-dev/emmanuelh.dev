@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import { createTranslation } from './i18n/server'
+import { fallbackLng } from './i18n/locales'
 import { LocaleTypes } from './i18n/settings'
 import { socialLinksData } from '@/data/socialLinksData'
 import { maintitle } from '@/data/localeMetadata'
@@ -14,13 +15,18 @@ interface PageProps {
 export async function generateMetadata({ params: { locale } }: PageProps): Promise<Metadata> {
   const { t } = await createTranslation(locale, 'landing')
 
+  const url = locale === fallbackLng ? siteMetadata.siteUrl : `${siteMetadata.siteUrl}/${locale}`
   return {
+    alternates: {
+      canonical: url,
+      languages: { es: siteMetadata.siteUrl, en: `${siteMetadata.siteUrl}/en` },
+    },
     title: `${maintitle[locale]} | ${t('hero_tagline')}`,
     description: t('hero_description'),
     openGraph: {
       title: `${maintitle[locale]} | ${t('hero_tagline')}`,
       description: t('hero_description'),
-      url: `${siteMetadata.siteUrl}/${locale}`,
+      url,
       siteName: maintitle[locale],
       type: 'website',
     },
