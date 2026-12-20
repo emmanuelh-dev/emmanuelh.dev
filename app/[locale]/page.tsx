@@ -23,8 +23,6 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
   return { alternates: { canonical: languages[locale], languages } }
 }
 
-const scene =
-  'col-start-1 row-start-1 h-auto min-h-[min(33vw,132px)] w-full origin-top scale-[1.035] object-cover object-[94%_center] [image-rendering:pixelated]'
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
   'flex items-center justify-between gap-2 text-sm font-semibold text-primary-500 dark:text-primary-400'
@@ -62,27 +60,33 @@ export default async function Page({ params: { locale } }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
       />
-      <div className="mx-[calc(50%_-_50cqw)] -mt-6 grid overflow-hidden">
-        <Image
-          priority
-          unoptimized
-          src={atelier}
-          width={480}
-          height={96}
-          alt=""
-          sizes="100vw"
-          className={scene}
-        />
-        <Image
-          priority
-          unoptimized
-          src={atelierNight}
-          width={480}
-          height={96}
-          alt=""
-          sizes="100vw"
-          className={`${scene} atelier-night`}
-        />
+      <div className="atelier mx-[calc(50%_-_50cqw)] overflow-hidden" aria-hidden="true">
+        <div className="relative left-[94%] grid w-[max(100%,min(165vw,660px))] -translate-x-[94%]">
+          {[atelier, atelierNight].map((image, index) => (
+            <div
+              key={image.src}
+              className={`atelier-layer col-start-1 row-start-1 ${index ? 'atelier-night bg-[#0a3687] text-[#4388dc]' : 'bg-[#df706b] text-[#ffb56b]'}`}
+            >
+              <svg
+                viewBox="0 0 480 20"
+                preserveAspectRatio="none"
+                shapeRendering="crispEdges"
+                className={`h-[var(--header-height)] w-full fill-current ${index ? '' : 'bg-gradient-to-b from-[#ffeaba]'}`}
+              >
+                <path d="M37 20v-2h7v-2h8v-1h8v2h8v3zM152 20v-1h4v-1h6v1h3v1zM402 20v-2h6v-2h12v1h6v2h5v1z" />
+                <path d="M318 20v-3h1v-1h3v1h1v3z" fill="#18172d" />
+                <path d="M323 17h1v3h-1z" fill={index ? '#315490' : '#9e4e4b'} />
+              </svg>
+              <Image
+                priority
+                unoptimized
+                src={image}
+                alt=""
+                className="h-auto w-full [image-rendering:pixelated]"
+              />
+            </div>
+          ))}
+        </div>
       </div>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-2 md:mt-8">
         <h1 className="flex flex-wrap items-baseline gap-x-5 gap-y-2">

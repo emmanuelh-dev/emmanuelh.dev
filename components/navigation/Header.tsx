@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { useParams, usePathname } from 'next/navigation'
 import headerNavLinks from '@/data/headerNavLinks'
 import Image from 'next/image'
@@ -14,9 +15,38 @@ const Header = ({ authors = [] }: { authors?: NavAuthor[] }) => {
   const { locale } = useParams<{ locale: LocaleTypes }>()
   const [home, ...links] = headerNavLinks(locale)
   const pathname = usePathname()
+  const backdrop = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const layer = backdrop.current
+    const scene = document.querySelector('.atelier')
+    if (!layer || !scene) return
+
+    let distance: number
+    const update = () => {
+      const progress = Math.min(1, Math.max(0, window.scrollY / distance))
+      layer.style.maskPosition = `center ${100 * (1 - progress)}%`
+    }
+    const measure = () => {
+      distance = scene.clientHeight - layer.clientHeight
+      update()
+    }
+    measure()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', measure)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', measure)
+      layer.style.maskPosition = ''
+    }
+  }, [pathname])
 
   return (
-    <header className="sticky top-0 z-50 mx-[calc(50%_-_50cqw)] flex h-16 items-center justify-between bg-paper px-[calc(50cqw_-_50%)] dark:bg-primary-950 md:h-20">
+    <header className="sticky top-0 z-50 mx-[calc(50%_-_50cqw)] flex h-[var(--header-height)] items-center justify-between px-[calc(50cqw_-_50%)]">
+      <div
+        ref={backdrop}
+        className="header-backdrop absolute inset-0 -z-10 bg-paper dark:bg-primary-950"
+      />
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"
@@ -30,7 +60,7 @@ const Header = ({ authors = [] }: { authors?: NavAuthor[] }) => {
           className="cat-logo mr-2 w-8 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-rotate-6 dark:brightness-110 dark:contrast-75 sm:mr-3 sm:w-10"
         />
         <span className="hidden min-[365px]:inline">
-          emmanuelh<span className="text-primary-400">.dev</span>
+          emmanuelh<span className="text-primary-500 dark:text-primary-400">.dev</span>
         </span>
       </Link>
       <nav className="hidden gap-7 text-[15px] font-medium lg:flex">

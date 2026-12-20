@@ -20,13 +20,13 @@
   const selector = 'button[aria-label="Toggle Dark Mode"]'
   const theme = () => (document.documentElement.classList.contains('dark') ? 'oscuro' : 'claro')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const layers = [document.body, header, sky]
+  const layers = [document.body, header.querySelector('.header-backdrop'), sky]
   const names = ['Fondo', 'Cabecera', 'Paisaje']
   const status = () => [
     `Movimiento reducido · ${reduced.matches ? 'sí' : 'no'}`,
     `Tema del equipo · ${matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'}`,
     `Paisaje · ${getComputedStyle(sky).maskImage?.includes('gradient') ? 'máscara' : 'fundido'}`,
-    `Imágenes cargadas · ${[sky.previousElementSibling, sky].filter((img) => img.naturalWidth).length}/2`,
+    `Imágenes cargadas · ${[...sky.parentElement.querySelectorAll('img')].filter((img) => img.naturalWidth).length}/2`,
   ]
 
   let frame

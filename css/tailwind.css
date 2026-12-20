@@ -12,9 +12,16 @@
 
 @layer base {
   :root {
+    --header-height: 4rem;
     --primary-400: 184 134 0;
     --primary-500: 142 101 0;
     --primary-600: 113 78 0;
+  }
+
+  @screen md {
+    :root {
+      --header-height: 5rem;
+    }
   }
 
   :root.dark {
@@ -33,6 +40,21 @@
 }
 
 @layer components {
+  .atelier {
+    margin-top: calc(-1.5rem - var(--header-height));
+  }
+
+  .atelier-layer {
+    scale: 1.035;
+    transform-origin: center var(--header-height);
+  }
+
+  header:has(+ main .atelier) .header-backdrop {
+    mask-image: linear-gradient(black 50%, #000d 68%, #000b 78%, #0003 92%, transparent);
+    mask-size: 100% 200%;
+    mask-position: center bottom;
+  }
+
   .atelier-night {
     opacity: 0;
   }
@@ -47,14 +69,13 @@
     }
 
     body,
-    header {
+    .header-backdrop {
       transition:
         color var(--theme-duration) steps(2, jump-none),
         background-color var(--theme-duration) cubic-bezier(0.78, 0, 0.22, 1);
     }
 
-    body [class*='dark:text-']:not(:hover),
-    header .text-primary-400 {
+    body [class*='dark:text-']:not(:hover) {
       transition: color var(--theme-duration) steps(2, jump-none);
     }
 
