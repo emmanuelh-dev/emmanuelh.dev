@@ -1,8 +1,19 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
-import { FiGithub, FiLinkedin, FiMail, FiExternalLink, FiArrowRight, FiCpu, FiGlobe, FiCode } from 'react-icons/fi'
+import {
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiExternalLink,
+  FiArrowRight,
+  FiCpu,
+  FiGlobe,
+  FiCode,
+  FiPlay,
+} from 'react-icons/fi'
 
 interface LandingClientPageProps {
   locale: 'en' | 'es'
@@ -102,8 +113,55 @@ export default function LandingClientPage({
               {dict.cta_projects}
               <FiArrowRight className="ml-2 h-4 w-4" />
             </a>
+            <a
+              href="#videos"
+              className="inline-flex items-center gap-2 px-1 py-3 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400"
+            >
+              <FiPlay className="h-4 w-4 fill-current" aria-hidden="true" />
+              {locale === 'es' ? 'Ver documental' : 'Watch documentary'}
+            </a>
           </div>
         </motion.div>
+      </section>
+
+      <section id="videos" aria-labelledby="video-heading" className="scroll-mt-24">
+        <a
+          href="https://www.youtube.com/watch?v=lizF3FnD6c4"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group grid items-center gap-6 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 lg:grid-cols-[1.45fr_1fr] lg:gap-10"
+        >
+          <Image
+            src="/static/images/videos/lizF3FnD6c4.jpg"
+            alt=""
+            width={1280}
+            height={720}
+            sizes="(min-width: 1280px) 640px, (min-width: 1024px) 55vw, 100vw"
+            className="aspect-video w-full rounded-xl"
+          />
+          <div>
+            <p className="text-sm font-semibold text-blue-700 dark:text-blue-400">
+              {locale === 'es' ? 'Documental de BysMax' : 'BysMax documentary in Spanish'} · 18:19
+            </p>
+            <h2
+              id="video-heading"
+              className="mt-3 text-3xl font-bold tracking-tight text-gray-950 dark:text-white xl:text-4xl"
+            >
+              {locale === 'es'
+                ? '¿Por qué Dario Amodei dejó OpenAI y fundó Anthropic?'
+                : 'Why did Dario Amodei leave OpenAI to start Anthropic?'}
+            </h2>
+            <p className="mt-4 leading-relaxed text-gray-600 dark:text-gray-400">
+              {locale === 'es'
+                ? 'Antes de crear Claude, Dario investigaba el cáncer. En este video cuento cómo llegó a OpenAI y por qué decidió empezar de nuevo con su hermana Daniela.'
+                : 'Before Claude, Dario studied cancer. I trace his path to OpenAI and the decision to start over with his sister Daniela.'}
+            </p>
+            <span className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-700 group-hover:underline dark:text-blue-400">
+              <FiPlay className="h-4 w-4 fill-current" aria-hidden="true" />
+              {locale === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'}
+            </span>
+          </div>
+        </a>
       </section>
 
       {/* 2. BENTO FOCUS SECTION */}
