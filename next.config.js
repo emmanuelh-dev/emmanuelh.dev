@@ -78,12 +78,6 @@ module.exports = () => {
           ],
         },
         {
-          source: '/search.json',
-          headers: [
-            { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=3600' },
-          ],
-        },
-        {
           source: '/(.*)',
           headers: securityHeaders,
         },

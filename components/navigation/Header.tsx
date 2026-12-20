@@ -7,7 +7,6 @@ import Link from '../mdxcomponents/Link'
 import MobileNav from './MobileNav'
 import ThemeSwitch from '../ThemeSwitch'
 import LangSwitch from '../langswitch'
-import SearchButton from '../search/SearchButton'
 import type { LocaleTypes } from 'app/[locale]/i18n/settings'
 import type { NavAuthor } from './MobileNav'
 
@@ -50,7 +49,6 @@ const Header = ({ authors = [] }: { authors?: NavAuthor[] }) => {
         ))}
       </nav>
       <div className="flex items-center gap-2 min-[390px]:gap-3 sm:gap-5">
-        <SearchButton />
         <ThemeSwitch />
         <LangSwitch />
         <MobileNav authors={authors} />

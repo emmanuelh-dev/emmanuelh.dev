@@ -1,7 +1,7 @@
 import { useRef, useCallback } from 'react'
 import { useOuterClick } from '../util/useOuterClick'
 import { motion } from 'framer-motion'
-import { MailIcon } from '../search/icons'
+import { EnvelopeClosedIcon } from '@radix-ui/react-icons'
 
 interface cModalProps {
   isOpen?: boolean
@@ -56,7 +56,7 @@ export const CModal: React.FC<cModalProps> = ({
           <div className="flex items-center justify-between p-6">
             <div className="text-heading-400 ml-2 flex flex-row items-center text-3xl font-semibold">
               <span>
-                <MailIcon className="mr-2 h-6 w-6" />
+                <EnvelopeClosedIcon className="mr-2 h-6 w-6" />
               </span>
               <div>{title}</div>
             </div>

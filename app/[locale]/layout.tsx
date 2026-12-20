@@ -1,8 +1,6 @@
 import 'css/tailwind.css'
-import 'pliny/search/algolia.css'
 import { Jersey_15, Space_Grotesk } from 'next/font/google'
 import { allAuthors } from 'contentlayer/generated'
-import { SearchProvider } from '@/components/search/SearchProvider'
 import Header from '@/components/navigation/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/navigation/Footer'
@@ -14,7 +12,8 @@ import { dir } from 'i18next'
 import { LocaleTypes, locales } from './i18n/settings'
 import TwSizeIndicator from '@/components/helper/TwSizeIndicator'
 import { ThemeProviders } from './theme-providers'
-import { Analytics } from '@vercel/analytics/next'
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -108,15 +107,12 @@ export default function RootLayout({
         <ThemeProviders>
           <SectionContainer>
             <div className="flex min-h-screen flex-col justify-between">
-              <SearchProvider key={locale} authors={authors}>
-                <Header authors={authors} />
-                <main className="mb-auto py-6">{children}</main>
-              </SearchProvider>
+              <Header authors={authors} />
+              <main className="mb-auto py-6">{children}</main>
               <Footer />
             </div>
           </SectionContainer>
         </ThemeProviders>
-        <Analytics />
         {process.env.NODE_ENV === 'production' && (
           <script
             defer
