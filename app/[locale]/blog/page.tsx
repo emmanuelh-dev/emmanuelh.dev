@@ -39,7 +39,7 @@ export default function BlogPage({ params: { locale } }: BlogPageProps) {
                 timeZone: 'UTC',
               })}
             </time>
-            <h2 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+            <h2 className="mt-1 font-[family-name:var(--font-pixel)] text-[2rem] leading-none">
               <Link
                 className="hover:text-primary-500 hover:underline dark:hover:text-primary-400"
                 href={base + '/blog/' + post.slug}

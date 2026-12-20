@@ -1,7 +1,7 @@
 import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 
-import { Bricolage_Grotesque, Space_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, Jersey_15, Space_Grotesk } from 'next/font/google'
 import { SearchProvider } from '@/components/search/SearchProvider'
 import Header from '@/components/navigation/Header'
 import SectionContainer from '@/components/SectionContainer'
@@ -23,6 +23,13 @@ export async function generateStaticParams() {
 const display = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
+  display: 'swap',
+})
+
+const pixel = Jersey_15({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-pixel',
   display: 'swap',
 })
 
@@ -81,7 +88,7 @@ export default function RootLayout({
     <html
       lang={locale}
       dir={dir(locale)}
-      className={`${space_grotesk.variable} ${display.variable} motion-safe:scroll-smooth`}
+      className={`${space_grotesk.variable} ${display.variable} ${pixel.variable} [scrollbar-gutter:stable] motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />
@@ -90,7 +97,7 @@ export default function RootLayout({
       <meta name="msapplication-TileColor" content="#1052BA" />
       <meta name="theme-color" content="#fffcf7" />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
-      <body className="bg-paper pl-[calc(100vw-100%)] text-slate-950 antialiased dark:bg-primary-950 dark:text-slate-100">
+      <body className="bg-paper text-slate-950 antialiased [container-type:inline-size] dark:bg-primary-950 dark:text-slate-100">
         <TwSizeIndicator />
         <ThemeProviders>
           <SectionContainer>

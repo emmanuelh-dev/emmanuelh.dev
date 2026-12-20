@@ -21,7 +21,7 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
 }
 
 const scene =
-  'h-[clamp(132px,20vw,224px)] w-full object-cover object-[93%_center] [image-rendering:pixelated] sm:h-auto'
+  'h-auto min-h-[min(33vw,132px)] w-full origin-top scale-[1.035] object-cover object-[94%_center] [image-rendering:pixelated]'
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
   'flex items-center justify-between gap-2 text-sm font-semibold text-primary-500 dark:text-primary-400'
@@ -50,27 +50,29 @@ export default async function Page({ params: { locale } }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }}
       />
-      <Image
-        priority
-        unoptimized
-        src="/static/images/atelier.png?v=sunset"
-        width={480}
-        height={96}
-        alt=""
-        className={`${scene} dark:hidden`}
-      />
-      <Image
-        priority
-        unoptimized
-        src="/static/images/atelier-night.png"
-        width={480}
-        height={96}
-        alt=""
-        className={`${scene} hidden dark:block`}
-      />
+      <div className="mx-[calc(50%_-_50cqw)] -mt-6 overflow-hidden">
+        <Image
+          priority
+          unoptimized
+          src="/static/images/atelier.png?v=sunset"
+          width={480}
+          height={96}
+          alt=""
+          className={`${scene} dark:hidden`}
+        />
+        <Image
+          priority
+          unoptimized
+          src="/static/images/atelier-night.png"
+          width={480}
+          height={96}
+          alt=""
+          className={`${scene} hidden dark:block`}
+        />
+      </div>
       <div className="mt-7 flex flex-wrap items-center justify-between gap-2 md:mt-8">
         <h1 className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <span className="font-[family-name:var(--font-display)] text-[clamp(1.125rem,5.15vw,1.25rem)] font-extrabold leading-tight tracking-[-0.04em] sm:text-[1.75rem]">
+          <span className="font-[family-name:var(--font-pixel)] text-[clamp(1.5rem,7.5vw,2.25rem)] leading-none">
             {siteMetadata.author}
           </span>
           <span className="text-sm text-primary-500 dark:text-primary-400 sm:text-base">
@@ -118,7 +120,7 @@ export default async function Page({ params: { locale } }: PageProps) {
             />
             <h2
               id="video-heading"
-              className="mt-5 text-balance font-[family-name:var(--font-display)] text-[clamp(1.55rem,2.1vw,2rem)] font-bold leading-[1.15] tracking-tight group-hover:text-primary-500 dark:group-hover:text-primary-400"
+              className="mt-5 text-balance font-[family-name:var(--font-pixel)] text-[clamp(1.875rem,2.65vw,2.5rem)] leading-none group-hover:text-primary-500 dark:group-hover:text-primary-400"
             >
               {t('title')}
             </h2>
@@ -139,7 +141,7 @@ export default async function Page({ params: { locale } }: PageProps) {
         <ul className="mt-8 grid gap-10 md:grid-cols-3">
           {experience[locale].map((item) => (
             <li key={item.title}>
-              <h3 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight">
+              <h3 className="font-[family-name:var(--font-pixel)] text-[1.75rem] leading-none">
                 {item.title}
               </h3>
               <p className="mt-1 text-slate-600 dark:text-slate-300">{item.job}</p>

@@ -15,7 +15,7 @@ export default function ProjectList({
       {projectsData.map((project) => (
         <li key={project.href}>
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block">
-            <Title className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight group-hover:text-primary-500 dark:group-hover:text-primary-400">
+            <Title className="flex items-center gap-2 font-[family-name:var(--font-pixel)] text-[2rem] leading-none group-hover:text-primary-500 dark:group-hover:text-primary-400">
               {project.title}
               <FiArrowUpRight
                 className="h-4 w-4 text-primary-400 transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"

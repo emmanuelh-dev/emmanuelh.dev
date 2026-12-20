@@ -1,4 +1,4 @@
-/** @type {import("pliny/config").PlinyConfig } */
+/** @type {import("pliny/config").PlinyConfig & { youtube: string }} */
 const siteMetadata = {
   title: 'Emmanuel Díaz Leal Hernández',
   author: 'Emmanuel Díaz Leal Hernández',
@@ -11,9 +11,10 @@ const siteMetadata = {
   siteRepo: 'https://github.com/emmanuelh-dev/emmanuelh.dev',
   siteLogo: '/static/favicons/emmanuel.svg',
   socialBanner: '/static/images/portfolio-es.png',
-  email: 'contact@emmanuelh.dev',
+  email: 'e805177@gmail.com',
   github: 'https://github.com/emmanuelh-dev',
   linkedin: 'https://www.linkedin.com/in/emmanuel-diaz-leal-hernandez/',
+  youtube: 'https://www.youtube.com/@BysMax',
   locale: 'es',
   multiauthors: false, // Set based on whether multiple authors contribute
   analytics: {

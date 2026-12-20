@@ -56,6 +56,6 @@
   }
 
   .page-title {
-    @apply mb-6 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight;
+    @apply mb-6 font-[family-name:var(--font-pixel)] text-5xl leading-none;
   }
 }

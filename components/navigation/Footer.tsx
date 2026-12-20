@@ -34,6 +34,7 @@ export default function Footer() {
           )}
           <SocialIcon kind="github" href={siteMetadata.github} size={5} />
           <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size={5} />
+          <SocialIcon kind="youtube" href={siteMetadata.youtube} size={5} />
         </div>
       </footer>
       <ContactModal />

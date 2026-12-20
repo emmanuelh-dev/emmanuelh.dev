@@ -19,7 +19,7 @@ export function generateMetadata({ params: { locale } }: SocialProps) {
 export default async function Page({ params: { locale } }: SocialProps) {
   const { t } = await createTranslation(locale, 'landing')
   const profiles = socialLinksData.filter(({ icon }) =>
-    ['github', 'linkedin', 'instagram'].includes(icon || '')
+    ['github', 'linkedin', 'instagram', 'youtube'].includes(icon || '')
   )
   return (
     <div className="mx-auto max-w-3xl">
@@ -27,13 +27,13 @@ export default async function Page({ params: { locale } }: SocialProps) {
         {locale === 'es' ? 'Redes y videos' : 'Social profiles and videos'}
       </h1>
       <a
-        className="block py-6 text-xl font-bold hover:underline"
+        className="block py-6 font-[family-name:var(--font-pixel)] text-[2rem] leading-none hover:underline"
         href={featuredVideoUrl}
         target="_blank"
         rel="noopener noreferrer"
       >
         {t('title')}
-        <span className="mt-2 flex items-center gap-2 text-base text-primary-500 dark:text-primary-400">
+        <span className="mt-2 flex items-center gap-2 font-sans text-base font-semibold text-primary-500 dark:text-primary-400">
           {t('watch')} <FiArrowUpRight aria-hidden />
         </span>
       </a>

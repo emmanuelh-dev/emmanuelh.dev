@@ -12,7 +12,7 @@ export default function ExperienceCard({
   return (
     <section className="py-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight">
+        <h2 className="font-[family-name:var(--font-pixel)] text-[2rem] leading-none">
           <a
             href={link}
             target="_blank"

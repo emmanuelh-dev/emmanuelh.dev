@@ -52,8 +52,8 @@ export const socialLinksData: SocialLink[] = [
   },
   {
     title: 'YouTube',
-    description: 'Dario Amodei · BysMax',
-    href: featuredVideoUrl,
+    description: 'BysMax',
+    href: siteMetadata.youtube,
     type: 'social',
     icon: 'youtube',
   },
@@ -87,7 +87,7 @@ export const socialLinksData: SocialLink[] = [
   {
     title: 'Contact Me',
     description: 'Get in touch for collaborations',
-    href: 'mailto:e80517@gmail.com',
+    href: 'mailto:' + siteMetadata.email,
     type: 'shortcut',
   },
 
