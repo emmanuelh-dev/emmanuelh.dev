@@ -42,15 +42,20 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    :root {
+      --theme-duration: 1.5s;
+    }
+
     body,
     header {
       transition:
-        color 450ms,
-        background-color 450ms;
+        color var(--theme-duration) steps(2, jump-none),
+        background-color var(--theme-duration) cubic-bezier(0.78, 0, 0.22, 1);
     }
 
-    [class*='dark:text-']:not(:hover) {
-      transition: color 450ms;
+    body [class*='dark:text-']:not(:hover),
+    header .text-primary-400 {
+      transition: color var(--theme-duration) steps(2, jump-none);
     }
 
     @supports (mask-image: linear-gradient(black, transparent)) {
@@ -59,7 +64,7 @@
         mask-image: radial-gradient(ellipse 110% 60% at 50% 100%, transparent 65%, black 100%);
         mask-size: 100% 400%;
         mask-position: center bottom;
-        transition: mask-position 1.5s linear;
+        transition: mask-position var(--theme-duration) linear;
       }
 
       .dark .atelier-night {
