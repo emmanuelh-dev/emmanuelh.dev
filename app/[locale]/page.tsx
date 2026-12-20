@@ -189,6 +189,15 @@ export default async function Page({ params: { locale } }: PageProps) {
           </a>
         </div>
       </section>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `if(new URLSearchParams(location.search).get('debug')==='tema'){
+            const s=document.createElement('script')
+            s.src='/debug-tema.js'
+            document.head.append(s)
+          }`,
+        }}
+      />
     </>
   )
 }
