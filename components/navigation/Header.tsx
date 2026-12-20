@@ -27,7 +27,7 @@ const Header = () => {
           width={48}
           height={34}
           alt=""
-          className="mr-2 w-8 dark:bg-primary-200 dark:p-1 sm:mr-3 sm:w-10"
+          className="mr-2 w-8 dark:bg-orange-200 dark:p-1 sm:mr-3 sm:w-10"
         />
         <span className="hidden min-[365px]:inline">
           emmanuelh<span className="text-primary-500 dark:text-primary-400">.dev</span>

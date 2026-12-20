@@ -21,8 +21,7 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
 }
 
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
-const label =
-  'flex items-center justify-between gap-2 border-b-2 border-primary-500 dark:border-primary-400 pb-2 font-mono text-sm font-bold tracking-tight'
+const label = 'flex items-center justify-between gap-2 font-mono text-sm font-bold tracking-tight'
 export default async function Page({ params: { locale } }: PageProps) {
   const { t } = await createTranslation(locale, 'landing')
   const base = locale === fallbackLng ? '' : '/' + locale
@@ -51,7 +50,7 @@ export default async function Page({ params: { locale } }: PageProps) {
       <Image
         priority
         unoptimized
-        src="/static/images/atelier.png?v=blue"
+        src="/static/images/atelier.png?v=sunset"
         width={480}
         height={96}
         alt=""
