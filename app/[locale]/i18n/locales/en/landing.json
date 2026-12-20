@@ -1,15 +1,11 @@
 {
   "role": "Software Developer",
-  "intro": "I build software to track fleets, manage warehouses and automate billing. I use Go on the server and Next.js on the web.",
-  "work": "Software projects",
   "experience": "Experience",
   "history": "View work history",
-  "contact": "Let’s talk about your project",
-  "video": "BysMax · In Spanish",
   "title": "Why did Dario Amodei leave OpenAI to start Anthropic?",
-  "summary": "From cancer research to building Claude. The story of Dario and his split with OpenAI.",
   "watch": "Watch on YouTube",
-  "portfolio": "Software projects and technology videos",
-  "specialty": "From warehouse to delivery",
-  "code": "Explore my code on GitHub"
+  "work": "Software",
+  "video": "BysMax (ES)",
+  "contact": "Contact",
+  "intro": "I build systems for fleet tracking, warehouse management and subscription billing. On BysMax, I tell the stories of the people behind the technology I use."
 }

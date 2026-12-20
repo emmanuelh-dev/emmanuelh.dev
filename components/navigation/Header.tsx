@@ -16,21 +16,21 @@ const Header = () => {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-black md:h-20">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-[#faf7ef] dark:bg-[#17151c] md:h-20">
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"
-        className="flex items-center text-base font-bold tracking-tight min-[365px]:text-lg sm:text-xl"
+        className="flex items-center font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.055em] min-[390px]:text-lg sm:text-2xl"
       >
         <Image
           src="/static/favicons/emmanuel.svg"
-          width={28}
-          height={32}
+          width={48}
+          height={34}
           alt=""
-          className="mr-2 w-6 sm:w-7"
+          className="mr-2 w-8 dark:bg-orange-200 dark:p-1 sm:mr-3 sm:w-10"
         />
-        <span className="hidden min-[390px]:inline">
-          emmanuelh<span className="text-blue-700 dark:text-blue-400">.dev</span>
+        <span className="hidden min-[365px]:inline">
+          emmanuelh<span className="text-[#b73616] dark:text-orange-300">.dev</span>
         </span>
       </Link>
       <nav className="hidden gap-7 text-[15px] font-medium lg:flex">
@@ -41,13 +41,13 @@ const Header = () => {
               pathname === home.href && href.includes('#') ? href.slice(home.href.length) : href
             }
             aria-current={pathname === href ? 'page' : undefined}
-            className="py-2 text-slate-600 hover:text-blue-700 aria-[current=page]:text-blue-700 dark:text-slate-300 dark:hover:text-blue-400 dark:aria-[current=page]:text-blue-400"
+            className="py-2 text-stone-700 hover:text-[#b73616] aria-[current=page]:text-[#b73616] dark:text-stone-200 dark:hover:text-orange-300 dark:aria-[current=page]:text-orange-300"
           >
             {title}
           </Link>
         ))}
       </nav>
-      <div className="flex items-center gap-2 min-[365px]:gap-4 sm:gap-5">
+      <div className="flex items-center gap-2 min-[390px]:gap-3 sm:gap-5">
         <SearchButton />
         <ThemeSwitch />
         <LangSwitch />

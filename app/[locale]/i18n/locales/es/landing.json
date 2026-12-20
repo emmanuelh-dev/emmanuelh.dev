@@ -1,15 +1,11 @@
 {
   "role": "Desarrollador de software",
-  "intro": "Desarrollo software para rastrear flotas, gestionar almacenes y automatizar cobros. Trabajo con Go en el servidor y Next.js en la web.",
-  "work": "Proyectos de software",
   "experience": "Experiencia",
   "history": "Ver trayectoria",
-  "contact": "Hablemos de tu proyecto",
-  "video": "Documental de BysMax",
   "title": "¿Por qué Dario Amodei dejó OpenAI y fundó Anthropic?",
-  "summary": "De la investigación del cáncer a la creación de Claude. La historia de Dario y su ruptura con OpenAI.",
   "watch": "Ver en YouTube",
-  "portfolio": "Proyectos de software y videos de tecnología",
-  "specialty": "Del almacén a la entrega",
-  "code": "Ver código en GitHub"
+  "work": "Software",
+  "video": "BysMax",
+  "contact": "Contacto",
+  "intro": "Desarrollo sistemas para rastrear vehículos, gestionar almacenes y cobrar suscripciones. En BysMax cuento las historias de quienes construyen la tecnología que uso."
 }
