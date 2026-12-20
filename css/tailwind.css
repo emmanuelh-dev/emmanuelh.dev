@@ -114,17 +114,28 @@
       transition: opacity var(--theme-duration) cubic-bezier(0.78, 0, 0.22, 1);
     }
 
-    @supports (mask-image: radial-gradient(black, transparent)) {
+    @supports (mask-image: radial-gradient(black, transparent)) and
+      (transition-behavior: allow-discrete) {
       .atelier-night {
         opacity: 1;
-        mask-image: radial-gradient(ellipse 110% 60% at 50% 100%, transparent 65%, black 100%);
+        mask-image:
+          none, radial-gradient(ellipse 110% 60% at 50% 100%, transparent 65%, black 100%);
         mask-size: 100% 400%;
-        mask-position: center bottom;
-        transition: mask-position var(--theme-duration) linear;
+        mask-position:
+          center top,
+          center bottom;
+        /* Swap masks only after the sweep so a second tap can reverse it smoothly. */
+        transition:
+          mask-position var(--theme-duration) linear,
+          mask-image 0s var(--theme-duration) allow-discrete;
       }
 
       .dark .atelier-night {
-        mask-position: center top;
+        mask-image:
+          radial-gradient(ellipse 110% 60% at 50% 100%, black 65%, transparent 100%), none;
+        mask-position:
+          center bottom,
+          center top;
       }
     }
 
