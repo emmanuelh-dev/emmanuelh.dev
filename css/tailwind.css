@@ -33,12 +33,6 @@
 }
 
 @layer components {
-  .dark .cat-logo {
-    --rim: theme('colors.primary.400');
-    filter: drop-shadow(-1px 0 var(--rim)) drop-shadow(1px 0 var(--rim))
-      drop-shadow(0 -1px var(--rim)) drop-shadow(0 1px var(--rim));
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     .cat-logo {
       animation: cat-nod 420ms steps(3);

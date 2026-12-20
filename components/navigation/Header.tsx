@@ -27,7 +27,7 @@ const Header = () => {
           width={48}
           height={34}
           alt=""
-          className="cat-logo mr-2 w-8 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-rotate-6 sm:mr-3 sm:w-10"
+          className="cat-logo mr-2 w-8 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-rotate-6 dark:brightness-110 dark:contrast-75 sm:mr-3 sm:w-10"
         />
         <span className="hidden min-[365px]:inline">
           emmanuelh<span className="text-primary-400">.dev</span>
