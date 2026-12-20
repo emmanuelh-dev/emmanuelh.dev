@@ -1,59 +1,27 @@
-import { ArrowRightIcon } from '@/components/sidetoc/icon';
-import React from 'react'
+import ProjectList from '@/components/ProjectList'
+import { genPageMetadata } from '../seo'
+import type { LocaleTypes } from '../i18n/settings'
 
-type Locale = 'es' | 'en'
+type Props = { params: { locale: LocaleTypes } }
 
-export default function ProjectsPage({ params }: { params: { locale: string } }) {
-  const lang = (params.locale as Locale) || 'es'
+export function generateMetadata({ params }: Props) {
+  return genPageMetadata({
+    params,
+    title: params.locale === 'es' ? 'Proyectos de software' : 'Software projects',
+    description:
+      params.locale === 'es'
+        ? 'Traccar Billing, Menús BysMax y Go Monitor. Código y aplicaciones de facturación GPS, pedidos y monitoreo de servidores.'
+        : 'Traccar Billing, Menús BysMax and Go Monitor. Code and applications for GPS billing, restaurant orders and server monitoring.',
+  })
+}
 
-  const projects: Record<Locale, Array<{ title: string; description: string; href: string }>> = {
-    es: [
-      { title: 'Portfolio', description: 'Mi sitio web personal y portafolio profesional.', href: 'https://emmanuelh.dev' },
-      { title: 'Menús Digitales', description: 'Plataforma para crear menús digitales autogestionables para hostelería.', href: `https://menus.bysmax.com/menus` },
-      { title: 'Moteles', description: 'Sistema integral de administración y control para moteles.', href: `https://menus.bysmax.com/moteles` }
-    ],
-    en: [
-      { title: 'Portfolio', description: 'My personal portfolio and professional showcase.', href: 'https://emmanuelh.dev' },
-      { title: 'Digital Menus', description: 'Easily create self-managed digital menus for your business.', href: `https://menus.bysmax.com/menus` },
-      { title: 'Motels', description: 'Comprehensive management and control system for motels.', href: `https://menus.bysmax.com/moteles` }
-    ]
-  }
-
-  const currentProjects = projects[lang] || projects['es']
-
+export default function ProjectsPage({ params: { locale } }: Props) {
   return (
-    /* Eliminadas las clases de transición para un cambio instantáneo */
-    <main className="min-h-screen px-6 py-20 ">
-      <div className="max-w-2xl mx-auto">
-        
-        <h1 className="text-xs font-bold tracking-[0.3em] uppercase mb-16 border-b border-black dark:border-neutral-800 pb-3">
-          {lang === 'es' ? 'Selección de Proyectos' : 'Project Selection'}
-        </h1>
-        
-        <div className="space-y-14">
-          {currentProjects.map((project, index) => (
-            <div key={index} className="group">
-              <h2 className="text-xl font-light mb-2">
-                <a 
-                  href={project.href} 
-                  className="hover:opacity-60 flex items-center gap-2"
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                >
-                  <ArrowRightIcon/>{project.title}
-                </a>
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed max-w-sm font-light font-bold">
-                {project.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <footer className="mt-24 pt-8 border-t border-neutral-100 dark:border-neutral-900 text-[10px] text-neutral-400 uppercase tracking-widest">
-          © {new Date().getFullYear()} BysMax — All Rights Reserved.
-        </footer>
-      </div>
-    </main>
+    <div className="mx-auto max-w-3xl py-10">
+      <h1 className="mb-8 text-4xl font-bold tracking-tight">
+        {locale === 'es' ? 'Proyectos de software' : 'Software projects'}
+      </h1>
+      <ProjectList locale={locale} standalone />
+    </div>
   )
 }

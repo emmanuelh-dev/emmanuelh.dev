@@ -1,19 +1,23 @@
 import ExperienceCard from '@/components/ExperienceCard'
-import { experience, ExperienceProps } from '@/data/experience'
-import React from 'react'
+import { experience } from '@/data/experience'
+import { genPageMetadata } from '../seo'
 import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
 
 interface PageProps {
   params: {
-    locale: LocaleTypes;
-  };
+    locale: LocaleTypes
+  }
 }
-const Experience = async ({params}: PageProps) => {
-  const {locale} = params
+export async function generateMetadata({ params }: PageProps) {
+  const { t } = await createTranslation(params.locale, 'experience')
+  return genPageMetadata({ params, title: t('title'), description: t('description') })
+}
+const Experience = async ({ params }: PageProps) => {
+  const { locale } = params
   const lang = locale || 'es'
   const { t } = await createTranslation(lang, 'experience')
-  
+
   return (
     <div className="mx-auto max-w-4xl">
       {/* Header Section */}
@@ -22,9 +26,7 @@ const Experience = async ({params}: PageProps) => {
           <h1 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
             {t('title')}
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            {t('description')}
-          </p>
+          <p className="text-lg text-gray-600 dark:text-gray-400">{t('description')}</p>
         </div>
 
         {/* Current year indicator */}
@@ -32,7 +34,9 @@ const Experience = async ({params}: PageProps) => {
           <div className="flex h-6 w-6 items-center justify-center">
             <div className="h-2 w-2 rounded-full bg-[#0070f3]" />
           </div>
-          <span className="text-sm font-medium text-gray-900 dark:text-white">{new Date().getFullYear()}</span>
+          <span className="text-sm font-medium text-gray-900 dark:text-white">
+            {new Date().getFullYear()}
+          </span>
           <div className="h-px flex-1 bg-gradient-to-r from-[#0070f3]/20 to-transparent" />
         </div>
       </div>
@@ -61,7 +65,9 @@ const Experience = async ({params}: PageProps) => {
             <div className="h-3 w-3 rounded-full bg-gray-200 ring-4 ring-white dark:bg-gray-700 dark:ring-gray-950" />
           </div>
           <div className="flex-1 pb-8">
-            <span className="text-sm text-gray-500 dark:text-gray-400">{t('beginningOfJourney')}</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">
+              {t('beginningOfJourney')}
+            </span>
           </div>
         </div>
       </div>

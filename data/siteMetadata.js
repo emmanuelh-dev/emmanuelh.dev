@@ -2,26 +2,19 @@
 const siteMetadata = {
   title: 'Emmanuel Díaz Leal Hernández',
   author: 'Emmanuel Díaz Leal Hernández',
-  headerTitle: 'EmmanuelHDev',
-  description: 'Portfolio personal y blog de Emmanuel Díaz Leal Hernández (emmanuelhdev, bysmax). Explorando el desarrollo web, la tecnología y más.',
-  language: 'es', // Set default language to Spanish
-  theme: 'system', // system, dark or light
-  siteUrl: 'https://emmanuelh.dev', // Replace with actual domain if different
-  siteRepo: 'https://github.com/emmanuelhdev/emmanuelh.dev', // Replace with actual repo URL
-  siteLogo: '/static/images/logo.png', // Keep or update logo path
-  socialBanner: '/static/images/twitter-card.png', // Keep or update banner path
-  // mastodon: 'https://mastodon.social/@mastodonuser', // Uncomment and update if used
-  email: 'contact@emmanuelh.dev', // Replace with actual email
-  github: 'https://github.com/emmanuelhdev', // Replace with actual GitHub profile
-  // x: 'https://twitter.com/x', // Uncomment and update if used
-  // twitter: 'https://twitter.com/Twitter', // Uncomment and update if used
-  // facebook: 'https://facebook.com', // Uncomment and update if used
-  // youtube: 'https://youtube.com', // Uncomment and update if used
-  linkedin: 'https://www.linkedin.com/in/emmanuel-diaz-leal-hernandez/', // Replace with actual LinkedIn profile
-  // threads: 'https://www.threads.net', // Uncomment and update if used
-  // instagram: 'https://www.instagram.com', // Uncomment and update if used
-  locale: 'es', // Set default locale to Spanish
-  keywords: ['Emmanuel Díaz Leal Hernández', 'emmanuelhdev', 'bysmax', 'portfolio', 'blog', 'desarrollo web', 'software engineer', 'ingeniero de software', 'programacion', 'tecnologia'], // Add Spanish keywords
+  headerTitle: 'emmanuelh.dev',
+  description:
+    'Proyectos en Go y Next.js para rastreo GPS, cobros con Traccar y monitoreo de servidores. También cuento historias de tecnología en el canal BysMax.',
+  language: 'es',
+  theme: 'system',
+  siteUrl: 'https://www.emmanuelh.dev',
+  siteRepo: 'https://github.com/emmanuelh-dev/emmanuelh.dev',
+  siteLogo: '/static/favicons/emmanuel.svg',
+  socialBanner: '/static/images/portfolio-es.png',
+  email: 'contact@emmanuelh.dev',
+  github: 'https://github.com/emmanuelh-dev',
+  linkedin: 'https://www.linkedin.com/in/emmanuel-diaz-leal-hernandez/',
+  locale: 'es',
   multiauthors: false, // Set based on whether multiple authors contribute
   analytics: {
     // If you want to use an analytics provider you have to add it to the

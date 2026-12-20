@@ -1,3 +1,7 @@
+import siteMetadata from './siteMetadata'
+
+export const featuredVideoUrl = 'https://www.youtube.com/watch?v=lizF3FnD6c4'
+
 export interface SocialLink {
   title: string
   description: string
@@ -12,7 +16,7 @@ export const socialLinksData: SocialLink[] = [
   {
     title: 'GitHub',
     description: 'Check out my code and projects',
-    href: 'https://github.com/emmanuelhdev',
+    href: siteMetadata.github,
     type: 'social',
     icon: 'github',
     verified: true,
@@ -28,7 +32,7 @@ export const socialLinksData: SocialLink[] = [
   {
     title: 'Instagram',
     description: 'Behind the scenes and daily life',
-    href: 'https://instagram.com/emmanuelhdev',
+    href: 'https://instagram.com/emmanuelh.dev',
     type: 'social',
     icon: 'instagram',
   },
@@ -48,12 +52,12 @@ export const socialLinksData: SocialLink[] = [
   },
   {
     title: 'YouTube',
-    description: 'Coding tutorials and tech talks',
-    href: 'https://youtube.com/@emmanuelhdev',
+    description: 'Dario Amodei · BysMax',
+    href: featuredVideoUrl,
     type: 'social',
     icon: 'youtube',
   },
-  
+
   // Projects & Shortcuts
   {
     title: 'Proteus 8 professional',
@@ -86,7 +90,7 @@ export const socialLinksData: SocialLink[] = [
     href: 'mailto:e80517@gmail.com',
     type: 'shortcut',
   },
-  
+
   // Sponsored/Affiliate (examples)
   {
     title: 'Vercel',

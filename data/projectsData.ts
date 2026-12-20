@@ -1,51 +1,30 @@
-type Project = {
-  title: string
-  description: string
-  imgSrc: string
-  href: string
-}
+import siteMetadata from './siteMetadata'
 
-type ProjectsData = {
-  [locale: string]: Project[]
-}
-
-const projectsData: ProjectsData = {
-  en: [
-    {
-      title: 'A Search Engine',
-      description: `What if you could look up any information in the world? Webpages, images, videos
-        and more. Google has many features to help you find exactly what you're looking
-        for.`,
-      imgSrc: '/static/images/google.png',
-      href: 'https://www.google.com',
-    },
-    {
-      title: 'The Time Machine',
-      description: `Imagine being able to travel back in time or to the future. Simple turn the knob
-        to the desired date and press "Go". No more worrying about lost keys or
-        forgotten headphones with this simple yet affordable solution.`,
-      imgSrc: '/static/images/time-machine.jpg',
-      href: '/blog/the-time-machine',
-    },
-  ],
-
-  fr: [
-    {
-      title: 'Un moteur de recherche',
-      description: `Et si vous pouviez rechercher n'importe quelle information dans le monde ? Pages Web, images, vidéos
-        et plus. Google propose de nombreuses fonctionnalités pour vous aider à trouver exactement ce que vous cherchez.`,
-      imgSrc: '/static/images/google.png',
-      href: 'https://www.google.com',
-    },
-    {
-      title: 'La Machine à remonter le temps',
-      description: `Imaginez pouvoir voyager dans le temps ou vers le futur. Tournez simplement le bouton
-        à la date souhaitée et appuyez sur "Go". Ne vous inquiétez plus des clés perdues ou
-        écouteurs oubliés avec cette solution simple mais abordable.`,
-      imgSrc: '/static/images/time-machine.jpg',
-      href: '/blog/the-time-machine',
-    },
-  ],
-}
+const projectsData = [
+  {
+    id: 'billing',
+    title: 'Traccar Billing',
+    stack: 'Go · SQLite · PostgreSQL',
+    href: siteMetadata.github + '/traccar-billing',
+    es: 'Suspende el acceso al rastreo GPS si vence una cuenta y lo reactiva al registrar el pago.',
+    en: 'Automates billing for GPS fleets. It suspends Traccar access on overdue accounts and restores it when a payment is recorded.',
+  },
+  {
+    id: 'menus',
+    title: 'Menús BysMax',
+    stack: 'Astro · Go · PostGIS',
+    href: 'https://menus.bysmax.com',
+    es: 'Los restaurantes actualizan su menú sin cambiar el QR y reciben pedidos por WhatsApp.',
+    en: 'Restaurants update their menus without reprinting QR codes. Customers can check prices and place orders through WhatsApp.',
+  },
+  {
+    id: 'monitor',
+    title: 'Go Monitor',
+    stack: 'Go · JavaScript',
+    href: siteMetadata.github + '/go-status-server',
+    es: 'Permite detectar picos de CPU, memoria y tráfico de red en un servidor desde el navegador.',
+    en: 'Charts live CPU, memory and network usage so you can spot spikes in server load from a browser.',
+  },
+] as const
 
 export default projectsData

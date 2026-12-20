@@ -19,6 +19,7 @@ export function genPageMetadata({
   params: { locale },
   ...rest
 }: PageSEOProps): Metadata {
+  const images = [image || `/static/images/portfolio-${locale}.png`]
   return {
     title,
     description: description || maindescription[locale],
@@ -26,18 +27,16 @@ export function genPageMetadata({
       title: `${title} | ${maintitle[locale]}`,
       description: description || maindescription[locale],
       url: './',
-      siteName: maintitle[locale],
-      images: image ? [image] : [siteMetadata.socialBanner],
-      locale: locale,
+      siteName: siteMetadata.headerTitle,
+      images,
+      locale: locale === 'es' ? 'es_MX' : 'en_US',
       type: 'website',
     },
     twitter: {
       title: `${title} | ${maintitle[locale]}`,
       description: description ? description : maindescription[locale],
-      site: siteMetadata.siteUrl,
-      creator: siteMetadata.author,
       card: 'summary_large_image',
-      images: image ? [image] : [siteMetadata.socialBanner],
+      images,
     },
     ...rest,
   }

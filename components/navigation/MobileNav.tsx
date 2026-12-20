@@ -54,7 +54,7 @@ const MobileNav = () => {
 
   return (
     <>
-      <button aria-label={t('showmenu')} onClick={onToggleNav} className="sm:hidden">
+      <button aria-label={t('showmenu')} onClick={onToggleNav} className="lg:hidden">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
@@ -70,11 +70,15 @@ const MobileNav = () => {
       </button>
       <div
         className={`fixed left-0 top-0 z-10 my-auto h-full w-full transform overflow-y-auto bg-white opacity-95 duration-300 ease-in-out dark:bg-black dark:opacity-[0.98] ${
-          navShow ? 'translate-x-0' : 'translate-x-full'
+          navShow ? 'translate-x-0' : 'invisible translate-x-full'
         }`}
       >
         <div className="flex justify-end">
-          <button className="mr-8 mt-11 h-8 w-8" aria-label="Toggle Menu" onClick={onToggleNav}>
+          <button
+            className="mr-8 mt-11 h-8 w-8"
+            aria-label={locale === 'es' ? 'Cerrar menú' : 'Close menu'}
+            onClick={onToggleNav}
+          >
             <svg
               viewBox="0 0 20 20"
               fill="currentColor"
@@ -89,33 +93,35 @@ const MobileNav = () => {
           </button>
         </div>
         <nav className="fixed mt-8 h-full">
-          {headerNavLinks[lang].map((link) => (
+          {headerNavLinks(locale).map((link) => (
             <div key={link.title} className="px-12 py-4">
               <Link
-                href={`/${locale}${link.href}`}
+                href={link.href}
                 className="text-2xl font-bold tracking-widest text-neutral-900 dark:text-gray-100"
                 onClick={onToggleNav}
               >
-                {t(`${link.title.toLowerCase()}`)}
+                {link.title}
               </Link>
             </div>
           ))}
           {siteMetadata.multiauthors && (
             <>
-              <div
+              <button
+                type="button"
+                aria-expanded={accordionOpen}
                 className="flex cursor-pointer items-center justify-between px-12 py-4 text-2xl font-bold tracking-widest text-neutral-900 dark:text-gray-100"
                 onClick={toggleAccordion}
               >
-                <div>{t('about')}:</div>
-                <motion.div
+                <span>{t('about')}</span>
+                <motion.span
                   animate={{ rotate: accordionOpen ? 180 : 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <ChevronDownIcon
                     className={`h-5 w-5 ${accordionOpen ? 'text-primary-500' : ''}`}
                   />
-                </motion.div>
-              </div>
+                </motion.span>
+              </button>
               <motion.div
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: accordionOpen ? 'auto' : 0, opacity: accordionOpen ? 1 : 0 }}
