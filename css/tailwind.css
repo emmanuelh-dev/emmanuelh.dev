@@ -11,6 +11,18 @@
 }
 
 @layer base {
+  :root {
+    --primary-400: 184 134 0;
+    --primary-500: 142 101 0;
+    --primary-600: 113 78 0;
+  }
+
+  :root.dark {
+    --primary-400: 134 188 255;
+    --primary-500: 16 82 186;
+    --primary-600: 12 66 150;
+  }
+
   ::selection {
     @apply bg-primary-500 text-white;
   }
@@ -21,6 +33,34 @@
 }
 
 @layer components {
+  .dark .cat-logo {
+    --rim: theme('colors.primary.400');
+    filter: drop-shadow(-1px 0 var(--rim)) drop-shadow(1px 0 var(--rim))
+      drop-shadow(0 -1px var(--rim)) drop-shadow(0 1px var(--rim));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cat-logo {
+      animation: cat-nod 420ms steps(3);
+    }
+
+    .dark .cat-logo {
+      animation-name: cat-nod-night;
+    }
+  }
+
+  @keyframes cat-nod {
+    50% {
+      transform: translateY(-3px) rotate(8deg);
+    }
+  }
+
+  @keyframes cat-nod-night {
+    50% {
+      transform: translateY(-3px) rotate(-8deg);
+    }
+  }
+
   .page-title {
     @apply mb-6 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight;
   }

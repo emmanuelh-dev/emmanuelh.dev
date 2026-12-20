@@ -18,7 +18,7 @@ export default function ProjectList({
             <Title className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight group-hover:text-primary-500 dark:group-hover:text-primary-400">
               {project.title}
               <FiArrowUpRight
-                className="h-4 w-4 text-primary-500 transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 dark:text-primary-400"
+                className="h-4 w-4 text-primary-400 transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
                 aria-hidden
               />
             </Title>

@@ -20,17 +20,17 @@ const Header = () => {
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"
-        className="flex items-center font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.055em] min-[390px]:text-lg sm:text-2xl"
+        className="group flex items-center font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.055em] min-[390px]:text-lg sm:text-2xl"
       >
         <Image
           src="/static/favicons/emmanuel.svg"
           width={48}
           height={34}
           alt=""
-          className="mr-2 w-8 dark:bg-slate-300 dark:p-1 sm:mr-3 sm:w-10"
+          className="cat-logo mr-2 w-8 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:-rotate-6 motion-safe:group-focus-visible:-rotate-6 sm:mr-3 sm:w-10"
         />
         <span className="hidden min-[365px]:inline">
-          emmanuelh<span className="text-primary-500 dark:text-primary-400">.dev</span>
+          emmanuelh<span className="text-primary-400">.dev</span>
         </span>
       </Link>
       <nav className="hidden gap-7 text-[15px] font-medium lg:flex">

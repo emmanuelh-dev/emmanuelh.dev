@@ -925,9 +925,9 @@ module.exports = {
         primary: {
           ...colors.blue,
           50: '#f5f8ff',
-          400: '#86bcff',
-          500: '#1052BA',
-          600: '#0c4296',
+          400: 'rgb(var(--primary-400))',
+          500: 'rgb(var(--primary-500))',
+          600: 'rgb(var(--primary-600))',
           950: '#17191e',
         },
         paper: '#fffcf7',
