@@ -27,12 +27,12 @@ export default function BlogPage({ params: { locale } }: BlogPageProps) {
   return (
     <div className="mx-auto max-w-3xl pb-12">
       <h1 className="page-title">Blog</h1>
-      <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+      <ul>
         {posts.map((post) => (
           <li key={post.slug} className="py-5">
             <time
               dateTime={post.date}
-              className="font-mono text-sm text-slate-600 dark:text-slate-300"
+              className="font-mono text-sm text-primary-500 dark:text-primary-400"
             >
               {new Date(post.date).toLocaleDateString(locale, {
                 dateStyle: 'medium',

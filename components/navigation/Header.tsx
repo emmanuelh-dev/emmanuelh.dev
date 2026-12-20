@@ -16,7 +16,7 @@ const Header = () => {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-primary-50 dark:bg-primary-950 md:h-20">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-white dark:bg-primary-950 md:h-20">
       <Link
         href={home.href}
         aria-label="emmanuelh.dev"

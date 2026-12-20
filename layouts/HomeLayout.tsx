@@ -77,8 +77,8 @@ export default async function HomeLayout({ posts, params: { locale } }: HomeProp
           Professional Experience
         </h2>
         <div className="space-y-2">
-          {experience[locale].map((exp, index) => (
-            <ExperienceCard key={index} {...exp} isLast={index === experience[locale].length - 1} />
+          {experience[locale].map((exp) => (
+            <ExperienceCard key={exp.title} {...exp} />
           ))}
         </div>
       </div>

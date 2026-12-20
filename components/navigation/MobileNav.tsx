@@ -69,7 +69,7 @@ const MobileNav = () => {
         </svg>
       </button>
       <div
-        className={`fixed left-0 top-0 z-10 my-auto h-full w-full transform overflow-y-auto bg-primary-50 duration-300 ease-in-out dark:bg-primary-950 ${
+        className={`fixed left-0 top-0 z-10 my-auto h-full w-full transform overflow-y-auto bg-white duration-300 ease-in-out dark:bg-primary-950 ${
           navShow ? 'translate-x-0' : 'invisible translate-x-full'
         }`}
       >

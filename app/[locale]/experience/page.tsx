@@ -28,12 +28,8 @@ const Experience = async ({ params }: PageProps) => {
       <p className="mb-8 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
         {t('description')}
       </p>
-      {experience[locale].map((company, index) => (
-        <ExperienceCard
-          key={company.title}
-          {...company}
-          isLast={index === experience[locale].length - 1}
-        />
+      {experience[locale].map((company) => (
+        <ExperienceCard key={company.title} {...company} />
       ))}
     </div>
   )

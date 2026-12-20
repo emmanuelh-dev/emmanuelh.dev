@@ -41,7 +41,7 @@ export default async function Page({ params: { locale } }: SocialProps) {
         <a
           key={href}
           href={href}
-          className="flex items-center justify-between border-t border-slate-200 py-5 font-semibold hover:underline dark:border-slate-800"
+          className="flex items-center justify-between py-5 font-semibold hover:text-primary-500 hover:underline dark:hover:text-primary-400"
         >
           {title} <FiArrowUpRight aria-hidden />
         </a>

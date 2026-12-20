@@ -88,10 +88,9 @@ export default function RootLayout({
       <link rel="icon" type="image/svg+xml" href="/static/favicons/emmanuel.svg" />
       <link rel="manifest" href="/static/favicons/site.webmanifest" />
       <meta name="msapplication-TileColor" content="#1052BA" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f8ff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080f20" />
+      <meta name="theme-color" content="#ffffff" />
       <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
-      <body className="bg-primary-50 pl-[calc(100vw-100%)] text-slate-950 antialiased dark:bg-primary-950 dark:text-slate-100">
+      <body className="bg-white pl-[calc(100vw-100%)] text-slate-950 antialiased dark:bg-primary-950 dark:text-slate-100">
         <TwSizeIndicator />
         <ThemeProviders>
           <SectionContainer>

@@ -18,7 +18,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-slate-200 py-8 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300">
+      <footer className="mt-10 flex flex-wrap items-center justify-between gap-5 py-8 text-sm text-slate-600 dark:text-slate-300">
         <span>
           © {new Date().getFullYear()} {siteMetadata.author}
         </span>

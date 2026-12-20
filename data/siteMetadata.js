@@ -6,7 +6,7 @@ const siteMetadata = {
   description:
     'Proyectos en Go y Next.js para rastreo GPS, cobros con Traccar y monitoreo de servidores. También cuento historias de tecnología en el canal BysMax.',
   language: 'es',
-  theme: 'system',
+  theme: 'light',
   siteUrl: 'https://www.emmanuelh.dev',
   siteRepo: 'https://github.com/emmanuelh-dev/emmanuelh.dev',
   siteLogo: '/static/favicons/emmanuel.svg',

@@ -11,29 +11,21 @@ export default function ProjectList({
 }) {
   const Title = standalone ? 'h2' : 'h3'
   return (
-    <ul>
+    <ul className="mt-6 space-y-12">
       {projectsData.map((project) => (
-        <li
-          key={project.href}
-          className="border-b border-slate-300 last:border-0 dark:border-slate-700"
-        >
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block py-5"
-          >
-            <Title className="flex items-center justify-between gap-4 font-[family-name:var(--font-display)] text-[1.7rem] font-extrabold leading-tight tracking-[-0.045em] group-hover:text-primary-500 dark:group-hover:text-primary-400">
+        <li key={project.href}>
+          <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block">
+            <Title className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight group-hover:text-primary-500 dark:group-hover:text-primary-400">
               {project.title}
               <FiArrowUpRight
-                className="h-6 w-6 transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1"
+                className="h-4 w-4 text-primary-500 transition-transform motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:translate-x-1 dark:text-primary-400"
                 aria-hidden
               />
             </Title>
-            <p className="mt-1.5 max-w-lg leading-snug text-slate-700 dark:text-slate-300">
+            <p className="mt-2 max-w-lg leading-relaxed text-slate-600 dark:text-slate-300">
               {project[locale]}
             </p>
-            <p className="mt-2.5 font-mono text-xs font-semibold text-primary-500 dark:text-primary-400">
+            <p className="mt-3 font-mono text-[13px] text-slate-600 dark:text-slate-400">
               {project.stack}
             </p>
           </a>

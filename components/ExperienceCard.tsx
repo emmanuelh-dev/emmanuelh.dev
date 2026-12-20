@@ -8,10 +8,9 @@ export default function ExperienceCard({
   link,
   date,
   skills,
-  isLast,
-}: Experience & { isLast?: boolean }) {
+}: Experience) {
   return (
-    <section className={isLast ? 'py-7' : 'border-b border-slate-300 py-7 dark:border-slate-700'}>
+    <section className="py-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight">
           <a
