@@ -13,7 +13,12 @@
   color: rgb(var(--article-link-hover));
 }
 
-.prose a code {
+.dark .prose :not(pre) > code {
+  color: rgb(var(--primary-400));
+}
+
+.prose a code,
+.dark .prose a code {
   color: inherit;
 }
 
