@@ -145,6 +145,52 @@
       }
     }
 
+    .atelier-stars path {
+      animation: star-twinkle 4.6s steps(4) infinite;
+    }
+
+    .atelier-windows > g {
+      animation: window-light 17s steps(3) infinite;
+    }
+
+    .atelier-stars path:nth-child(2),
+    .atelier-windows > g:nth-child(2) {
+      animation-delay: -3s;
+    }
+
+    .atelier-stars path:nth-child(3),
+    .atelier-windows > g:nth-child(3) {
+      animation-delay: -6s;
+    }
+
+    .atelier-stars path:nth-child(4),
+    .atelier-windows > g:nth-child(4) {
+      animation-delay: -9s;
+    }
+
+    .atelier-stars path:nth-child(5),
+    .atelier-windows > g:nth-child(5) {
+      animation-delay: -12s;
+    }
+
+    .atelier-stars path:nth-child(6),
+    .atelier-windows > g:nth-child(6) {
+      animation-delay: -15s;
+    }
+
+    .atelier-stars path:nth-child(even) {
+      animation-duration: 8.9s;
+    }
+
+    .atelier-windows > g:nth-child(even) {
+      animation-duration: 23s;
+    }
+
+    :root:not(.dark) .atelier-stars path,
+    :root:not(.dark) .atelier-windows > g {
+      animation-play-state: paused;
+    }
+
     .atelier-clouds {
       animation: cloud-drift 240s steps(480) infinite;
     }
@@ -191,6 +237,33 @@
 
     .dark .cat-logo {
       animation-name: cat-nod-night;
+    }
+  }
+
+  @keyframes star-twinkle {
+    0%,
+    24%,
+    100% {
+      opacity: 0;
+    }
+    44%,
+    72% {
+      opacity: 1;
+    }
+    58% {
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes window-light {
+    0%,
+    52%,
+    100% {
+      opacity: 0;
+    }
+    54%,
+    98% {
+      opacity: 1;
     }
   }
 
