@@ -1,0 +1,157 @@
+---
+title: 'Baileys vs Whatsmeow: ¿conviene migrar de Node.js a Go para integrar WhatsApp?'
+date: '2026-12-27'
+tags: ['whatsapp', 'baileys', 'whatsmeow', 'nodejs', 'go', 'arquitectura']
+draft: false
+authors: ['default']
+language: es
+summary: 'Una comparación de la arquitectura, estabilidad, comunidad y costos de mantenimiento de Baileys y Whatsmeow para decidir si migrar a Go o conservar un fork de Baileys.'
+---
+
+Cuando una aplicación depende de WhatsApp para atender clientes, el problema no es únicamente cuántas conexiones puede mantener un servidor. Es saber si un mensaje realmente llegó, si pudo descifrarse y si terminó registrado en el sistema.
+
+Por eso, al comparar Baileys con Whatsmeow, no me interesa reducir la discusión a Node.js contra Go. Me interesa entender cómo cada proyecto implementa el protocolo, qué pasa cuando algo falla y cuánto cuesta sostener esa integración durante los próximos años.
+
+Mi postura es que, para una plataforma que ya funciona con Baileys, conservarlo puede ser una mejor decisión que migrar inmediatamente a Whatsmeow. Pero hay condiciones bajo las cuales sí cambiaría de motor.
+
+## Qué estamos comparando realmente
+
+[Baileys](https://github.com/WhiskeySockets/Baileys) es una biblioteca de TypeScript para WhatsApp Web; su repositorio actual también describe un núcleo escrito en Rust. [Whatsmeow](https://github.com/tulir/whatsmeow) es una implementación independiente, escrita en Go, del protocolo multidispositivo de WhatsApp.
+
+No son dos APIs oficiales ni dos versiones de una misma biblioteca. Ambos se conectan como dispositivos vinculados y deben adaptarse a los cambios del protocolo de WhatsApp Web. La API de WhatsApp Business de Meta es una alternativa distinta, oficial.
+
+Evolution API y Evolution Go añaden una capa de servicios HTTP y distribución de eventos encima de estas bibliotecas. [Evolution API](https://github.com/evolution-foundation/evolution-api-baileys) admite Baileys y también la API oficial, mientras que [Evolution Go](https://github.com/evolution-foundation/evolution-go) utiliza Whatsmeow para su integración multidispositivo.
+
+| Característica | Baileys | Whatsmeow |
+| --- | --- | --- |
+| Entorno principal | Node.js / TypeScript | Go |
+| Transporte | WebSocket y protocolo Noise | WebSocket y protocolo Noise |
+| Cifrado de mensajes | Signal Protocol | Signal Protocol |
+| Entrega a la aplicación | Eventos como `messages.upsert` | Eventos especializados mediante handlers |
+| Reconexión | Política a cargo de la aplicación | Mecanismos integrados y configurables |
+| Estado de sesión | Interfaces de almacenamiento personalizables | Almacenamiento SQL incluido, entre otras interfaces |
+| Licencia | MIT | MPL-2.0 |
+
+Los webhooks no son el transporte que emplean ambas bibliotecas para hablar con WhatsApp. Son una forma de entregar los eventos a otros sistemas, por ejemplo desde Evolution hacia un backend comercial.
+
+## La arquitectura importa más que el lenguaje
+
+En términos simplificados, un mensaje atraviesa estas etapas:
+
+```text
+WhatsApp
+    -> WebSocket y decodificación del protocolo
+    -> Descifrado y gestión de claves
+    -> Procesamiento y emisión del evento
+    -> Persistencia y webhook
+    -> Aplicación
+```
+
+Cada transición puede fallar. Cambiar de Node.js a Go no elimina automáticamente ninguno de esos puntos.
+
+Baileys expone un modelo de eventos que deja a la integración decisiones importantes sobre autenticación, almacenamiento y reconexión. Su [documentación de configuración](https://github.com/WhiskeySockets/baileys.wiki-site/blob/main/docs/socket/configuration.md) explica la necesidad de implementar un almacenamiento adecuado y la función `getMessage`, que participa en la recuperación de mensajes para reintentos. Además, [messages.upsert](https://github.com/WhiskeySockets/baileys.wiki-site/blob/main/docs/socket/receiving-updates.md) puede contener varios mensajes: procesar solamente el primero o ignorar todos los eventos de sincronización puede provocar pérdidas en la aplicación aunque la biblioteca haya recibido los datos.
+
+Whatsmeow ofrece una arquitectura diferente, con handlers, mecanismos de concurrencia de Go y una implementación SQL para el estado de dispositivos. Su [cliente](https://github.com/tulir/whatsmeow/blob/main/client.go) incluye reconexión configurable y la opción `SynchronousAck`, con la que se pueden retrasar determinadas confirmaciones de mensajes hasta que los handlers regresen.
+
+Esto último es interesante para diseñar una recepción durable. Sin embargo, no garantiza por sí mismo que un mensaje se recupere después de una caída. También importa cuándo se persisten las claves, cómo se manejan los errores y qué garantías ofrece el servidor remoto. Un handler demasiado lento puede convertirse en un cuello de botella.
+
+Go puede ofrecer ventajas operativas, sobre todo en un sistema con muchas sesiones concurrentes. Pero no podemos deducir una reducción concreta de RAM, CPU o pérdidas sin medir las dos implementaciones bajo las mismas condiciones.
+
+## Estabilidad: conectado no significa operativo
+
+En febrero de 2026, un usuario reportó en [Baileys #2363](https://github.com/WhiskeySockets/Baileys/issues/2363) que, con alrededor de 20 sesiones multidispositivo y una dependencia basada en un fork, algunos eventos de llegada tardaban hasta 20 minutos o no aparecían. No registraba errores en ese escenario. El reporte no demuestra que todas las versiones oficiales tengan ese defecto, pero ilustra el tipo de fallo que más me preocupa.
+
+Hay otro detalle que considero especialmente relevante. Las [notas de Baileys 7.2.0, del 9 de diciembre de 2026](https://github.com/WhiskeySockets/Baileys/blob/master/docs/release-notes/v7-2-0.mdx), documentan una corrección en la recuperación de elementos pendientes: las versiones anteriores podían solicitar una sola tanda de 100 elementos y dejar de avanzar cuando había más. La solución continúa solicitando tandas hasta completar la recuperación.
+
+Es un ejemplo de cómo una decisión concreta de implementación del protocolo puede afectar la estabilidad sin que el lenguaje tenga nada que ver.
+
+Whatsmeow tampoco está libre de estas situaciones. En [Whatsmeow #832](https://github.com/tulir/whatsmeow/issues/832), un usuario describió problemas de descifrado y recepción después de reiniciar su cliente. En septiembre de 2026, otro usuario reportó en [#1259](https://github.com/tulir/whatsmeow/issues/1259) que el procesamiento de estados podía retrasar otros mensajes; el proyecto marcó el fallo como no reproducido.
+
+También encontré un [reporte en Reddit sobre Evolution API 2.3.0](https://www.reddit.com/r/EvolutionAPI/comments/1lyoc9c) en el que una instancia aparecía conectada, pero no importaba conversaciones ni mensajes. El webhook había sido probado por separado. Esto no permite identificar qué componente falló, precisamente por lo que necesitamos observabilidad a lo largo de toda la cadena.
+
+Estos reportes no son un benchmark: corresponden a distintas versiones, configuraciones y escenarios. No sabemos qué proporción de usuarios sufre cada problema. Sirven para definir pruebas y entender los riesgos, no para declarar un ganador.
+
+## Comunidad, mantenimiento y madurez
+
+Si tuviera que elegir hoy basándome en el ecosistema, me inclinaría por Baileys.
+
+Al consultar ambos repositorios el 27 de diciembre de 2026, encontré aproximadamente estas cifras:
+
+| Repositorio | Estrellas | Forks |
+| --- | ---: | ---: |
+| [Baileys](https://github.com/WhiskeySockets/Baileys) | 12,100 | 3,600 |
+| [Whatsmeow](https://github.com/tulir/whatsmeow) | 8,200 | 1,400 |
+
+Baileys tiene una comunidad más visible en GitHub, una cantidad mayor de forks y un ecosistema amplio de integraciones con Node.js. Eso facilita encontrar ejemplos, personas que hayan enfrentado problemas similares y alternativas cuando una actualización introduce una regresión. No significa que tenga más usuarios activos, mejores pruebas o menos errores.
+
+Whatsmeow también es un proyecto consolidado, cuenta con documentación de Go, discusiones técnicas y una comunidad que desarrolla integraciones sobre su código. No lo consideraría una alternativa experimental solo por tener menos estrellas.
+
+El mantenimiento de Baileys merece atención. En octubre de 2026 hubo [una discusión acerca de su continuidad](https://github.com/WhiskeySockets/Baileys/issues/2877), en la que un miembro del proyecto indicó que mantenerlo en LTS durante 2027 era el plan. En diciembre, el repositorio anunció que había retomado el desarrollo activo y publicó nuevas versiones. Es una señal favorable, no una garantía de soporte futuro.
+
+En una biblioteca que depende de un protocolo cambiante, me importan más la velocidad de resolución de regresiones, la frecuencia de publicaciones, las pruebas y la continuidad de sus mantenedores que una cifra de popularidad aislada.
+
+Y conviene precisar algo: la aceptación por parte de la comunidad no equivale a una aprobación de Meta. Ninguno de estos motores es la API oficial. Para un negocio que exige soporte oficial, la plataforma de WhatsApp Business debe formar parte de la evaluación.
+
+## Cuándo conservaría Baileys
+
+- La plataforma ya está integrada con Evolution API y sus eventos.
+- El equipo conoce la arquitectura, los problemas habituales y los procedimientos de recuperación.
+- Existen pruebas, almacenamiento y herramientas operativas que sería costoso reemplazar.
+- Las incidencias identificadas pueden corregirse mediante configuración, mejoras en la aplicación o parches pequeños.
+- No hay evidencia de que Whatsmeow mejore materialmente la fiabilidad o el costo operativo.
+
+Migrar en estas condiciones puede cambiar problemas conocidos por problemas todavía desconocidos. Además, pasar de Evolution API a Evolution Go exige comprobar la compatibilidad real de eventos, identificadores, estados y funcionalidades. Un [reporte de Evolution Go #146](https://github.com/evolution-foundation/evolution-go/issues/146) señala diferencias de exposición de funcionalidades respecto a su equivalente basado en Baileys.
+
+## Cuándo elegiría Whatsmeow
+
+- Estoy construyendo una integración nueva en Go y prefiero incorporar directamente la biblioteca.
+- Necesito controlar más estrechamente el ciclo de vida de los dispositivos y sus sesiones.
+- La arquitectura y operación del sistema se beneficiarían de eliminar un servicio Node.js sin perder aislamiento ni capacidad de recuperación.
+- Una prueba controlada demuestra mejoras en entrega, recuperación o costo por sesión.
+- El equipo puede asumir el mantenimiento del nuevo motor y su integración.
+
+En un backend escrito en Go, integrar Whatsmeow directamente es una opción interesante. Evitar una capa HTTP puede simplificar algunas operaciones, aunque mantener un servicio independiente también puede ser deseable para aislar fallos. La decisión depende del diseño del sistema, no solamente de compartir lenguaje.
+
+## Una tercera opción: mantener un fork de Baileys
+
+Crear un fork no es complicado. Mantenerlo compatible con los cambios del protocolo sí puede serlo.
+
+Si el principal problema de mi integración es la fiabilidad, empezaría por instrumentar la versión que ya utilizo para identificar dónde se rompe la cadena. Después consideraría parches propios únicamente cuando la causa se encuentre en la biblioteca y no en la configuración o en Evolution.
+
+Mi estrategia sería:
+
+1. Fijar una versión oficial conocida, evitando instalar directamente desde la rama de desarrollo.
+2. Mantener los cambios propios como commits pequeños y documentados.
+3. Persistir credenciales y claves de forma consistente, evitando que varios procesos escriban sobre la misma sesión sin coordinación.
+4. Registrar las etapas de recepción, descifrado, emisión y persistencia sin volcar contenido sensible ni material criptográfico.
+5. Implementar una bandeja de entrada durable e idempotente y una cola de entrega de webhooks; no confundir una confirmación a WhatsApp con la confirmación de procesamiento del negocio.
+6. Reproducir cada incidencia mediante una prueba antes de aplicar el parche, incorporar las correcciones oficiales y probar con un grupo reducido de sesiones antes de desplegar.
+
+También estudiaría Whatsmeow como referencia para comprender decisiones del protocolo, sin copiar código sin revisar su licencia. Baileys usa MIT y Whatsmeow MPL-2.0; reutilizar código sujeto a MPL puede introducir obligaciones distintas a las del fork original.
+
+## Cómo tomaría la decisión con datos
+
+Haría una prueba paralela con cuentas de prueba autorizadas y tráfico comparable, no una migración de toda la base de clientes. Probaría mensajes individuales y grupales, una desconexión de varias horas, reinicio durante el procesamiento, recuperación de pendientes, medios y cambios de identidades de números a LID.
+
+Mediría como mínimo:
+
+| Métrica | Qué permite evaluar |
+| --- | --- |
+| Mensajes únicos persistidos frente a los enviados por el escenario de prueba | Pérdidas de extremo a extremo |
+| Latencia p50 y p95 hasta persistencia | Experiencia de recepción real |
+| Tiempo de recuperación tras desconexión | Capacidad de volver a operar |
+| Mensajes recuperados después de errores de descifrado | Fiabilidad de los reintentos |
+| Eventos duplicados y mensajes pendientes | Comportamiento de la sincronización |
+| RAM, CPU y costo por sesión | Eficiencia operativa |
+
+Utilizaría la misma carga, infraestructura comparable y versiones fijadas. Solo consideraría una migración cuando el beneficio de Whatsmeow justifique su costo y supere el resultado de Baileys con los parches necesarios.
+
+## Conclusión
+
+Hoy conservaría Baileys si ya tengo una integración comercial funcionando sobre Evolution API. Su ecosistema, familiaridad y posibilidad de aplicar parches propios pesan más que una promesa de menor consumo de recursos.
+
+Pero no descartaría Whatsmeow. Es una alternativa seria, especialmente para un sistema construido en Go, y vale la pena evaluarla cuando tenemos una razón técnica medible para hacerlo.
+
+La mejor implementación no es necesariamente la escrita en el lenguaje más eficiente. Es la que permite detectar, comprender y recuperar los fallos con el menor riesgo y costo para el negocio.
+
+Hasta contar con resultados de pruebas comparables, no afirmaría que uno de los dos motores pierde menos mensajes. Ese es el dato que realmente determinaría mi decisión.
