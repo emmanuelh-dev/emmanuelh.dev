@@ -7,10 +7,10 @@ export function generateStaticParams() {
     .map((p) => ({ slug: p.slug.split('/') }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string[] } }) {
-  return metadataFor({ params: { ...params, locale: 'es' } })
+export function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }) {
+  return metadataFor({ params: params.then(({ slug }) => ({ slug, locale: 'es' })) })
 }
 
-export default function SpanishPage({ params }: { params: { slug: string[] } }) {
-  return <Page params={{ ...params, locale: 'es' }} />
+export default function SpanishPage({ params }: { params: Promise<{ slug: string[] }> }) {
+  return <Page params={params.then(({ slug }) => ({ slug, locale: 'es' }))} />
 }

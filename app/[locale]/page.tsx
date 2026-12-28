@@ -13,10 +13,11 @@ import Atelier from '@/components/Atelier'
 import dario from '../../public/static/images/videos/lizF3FnD6c4.jpg'
 
 interface PageProps {
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: LocaleTypes }>
 }
 
-export function generateMetadata({ params: { locale } }: PageProps): Metadata {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params
   const es = siteMetadata.siteUrl
   const languages = { es, en: es + '/en', 'x-default': es }
   return { alternates: { canonical: languages[locale], languages } }
@@ -25,7 +26,8 @@ export function generateMetadata({ params: { locale } }: PageProps): Metadata {
 const accent = 'hover:text-primary-500 dark:hover:text-primary-400'
 const label =
   'flex items-center justify-between gap-2 text-sm font-semibold text-primary-500 dark:text-primary-400'
-export default async function Page({ params: { locale } }: PageProps) {
+export default async function Page({ params }: PageProps) {
+  const { locale } = await params
   const { t } = await createTranslation(locale, 'landing')
   const base = locale === fallbackLng ? '' : '/' + locale
   const profile = {
@@ -62,10 +64,10 @@ export default async function Page({ params: { locale } }: PageProps) {
       <Atelier />
       <div className="mt-7 flex flex-wrap items-center justify-between gap-2 md:mt-8">
         <h1 className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <span className="text-[clamp(1.5rem,7.5vw,2.25rem)] leading-none">
+          <span className="font-sans text-[clamp(1.5rem,7.5vw,2.25rem)] font-bold leading-tight">
             {siteMetadata.author}
           </span>
-          <span className="font-sans text-sm font-normal text-primary-500 dark:text-primary-400 sm:text-base">
+          <span className="text-sm text-primary-500 dark:text-primary-400 sm:text-base">
             {t('role')}
           </span>
         </h1>
@@ -115,7 +117,7 @@ export default async function Page({ params: { locale } }: PageProps) {
             />
             <h2
               id="video-heading"
-              className="mt-5 text-balance text-[clamp(1.875rem,2.65vw,2.5rem)] leading-none group-hover:text-primary-500 dark:group-hover:text-primary-400"
+              className="mt-5 text-balance font-sans text-[clamp(1.875rem,2.65vw,2.5rem)] font-bold leading-tight group-hover:text-primary-500 dark:group-hover:text-primary-400"
             >
               {t('title')}
             </h2>
@@ -140,7 +142,7 @@ export default async function Page({ params: { locale } }: PageProps) {
         <ul className="mt-8 grid gap-10 md:grid-cols-3">
           {experience[locale].slice(0, 3).map((item) => (
             <li key={item.title}>
-              <h3 className="text-[1.75rem] leading-none">{item.title}</h3>
+              <h3 className="font-sans text-[1.75rem] font-bold leading-tight">{item.title}</h3>
               <p className="mt-1 text-slate-600 dark:text-slate-300">{item.job.split(' · ')[0]}</p>
               <p className="mt-2 font-mono text-[13px] text-slate-600 dark:text-slate-400">
                 {item.date}

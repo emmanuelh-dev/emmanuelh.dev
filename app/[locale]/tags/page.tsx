@@ -6,10 +6,11 @@ import { genPageMetadata } from 'app/[locale]/seo'
 import { LocaleTypes } from '../i18n/settings'
 
 type TagsProps = {
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: LocaleTypes }>
 }
 
-export async function generateMetadata({ params: { locale } }: TagsProps): Promise<Metadata> {
+export async function generateMetadata({ params }: TagsProps): Promise<Metadata> {
+  const { locale } = await params
   return genPageMetadata({
     path: '/tags',
     title: locale === 'es' ? 'Etiquetas' : 'Tags',
@@ -21,7 +22,8 @@ export async function generateMetadata({ params: { locale } }: TagsProps): Promi
   })
 }
 
-export default function Page({ params: { locale } }: TagsProps) {
+export default async function Page({ params }: TagsProps) {
+  const { locale } = await params
   const tagCounts = countTags(locale)
   const tagKeys = Object.keys(tagCounts)
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])

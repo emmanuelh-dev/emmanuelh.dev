@@ -5,11 +5,10 @@ import { createTranslation } from '../i18n/server'
 import { LocaleTypes } from '../i18n/settings'
 
 interface PageProps {
-  params: {
-    locale: LocaleTypes
-  }
+  params: Promise<{ locale: LocaleTypes }>
 }
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params: routeParams }: PageProps) {
+  const params = await routeParams
   const { t } = await createTranslation(params.locale, 'experience')
   return genPageMetadata({
     path: '/experience',
@@ -18,7 +17,8 @@ export async function generateMetadata({ params }: PageProps) {
     description: t('description'),
   })
 }
-const Experience = async ({ params }: PageProps) => {
+const Experience = async ({ params: routeParams }: PageProps) => {
+  const params = await routeParams
   const { locale } = params
   const { t } = await createTranslation(locale, 'experience')
 

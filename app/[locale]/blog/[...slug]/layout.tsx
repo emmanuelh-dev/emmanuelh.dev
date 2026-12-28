@@ -1,16 +1,16 @@
 import { DocsSidebarNavItems } from '@/components/sidebar-nav'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { fallbackLng } from '../../i18n/locales'
-import { LocaleTypes } from '../../i18n/settings'
 import { allBlogs } from '@/lib/content.mjs'
 
-export default function DocsLayout({
+export default async function DocsLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: string }>
 }) {
+  const { locale } = await params
   const sortedCoreContents = allBlogs.filter((p) => p.language === locale)
   const items = sortedCoreContents.map((post) => ({
     title: post.title,

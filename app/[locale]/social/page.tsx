@@ -5,10 +5,11 @@ import { LocaleTypes } from '../i18n/settings'
 import { createTranslation } from '../i18n/server'
 
 type SocialProps = {
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: LocaleTypes }>
 }
 
-export function generateMetadata({ params: { locale } }: SocialProps) {
+export async function generateMetadata({ params }: SocialProps) {
+  const { locale } = await params
   return genPageMetadata({
     path: '/social',
     title: locale === 'es' ? 'Redes y videos' : 'Social profiles and videos',
@@ -16,7 +17,8 @@ export function generateMetadata({ params: { locale } }: SocialProps) {
   })
 }
 
-export default async function Page({ params: { locale } }: SocialProps) {
+export default async function Page({ params }: SocialProps) {
+  const { locale } = await params
   const { t } = await createTranslation(locale, 'landing')
   const profiles = socialLinksData.filter(({ icon }) =>
     ['github', 'linkedin', 'instagram', 'youtube'].includes(icon || '')
@@ -27,7 +29,7 @@ export default async function Page({ params: { locale } }: SocialProps) {
         {locale === 'es' ? 'Redes y videos' : 'Social profiles and videos'}
       </h1>
       <a
-        className="block py-6 font-[family-name:var(--font-pixel)] text-[2rem] leading-none hover:underline"
+        className="block py-6 font-sans text-[2rem] font-bold leading-tight hover:underline"
         href={featuredVideoUrl}
         target="_blank"
         rel="noopener noreferrer"

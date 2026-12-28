@@ -8,12 +8,11 @@ import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { notFound } from 'next/navigation'
 
 type AboutProps = {
-  params: { authors: string[]; locale: LocaleTypes }
+  params: Promise<{ authors: string[]; locale: LocaleTypes }>
 }
 
-export async function generateMetadata({
-  params: { authors, locale },
-}: AboutProps): Promise<Metadata | undefined> {
+export async function generateMetadata({ params }: AboutProps): Promise<Metadata | undefined> {
+  const { authors, locale } = await params
   const authorSlug = decodeURI(authors.join('/'))
   const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale)
   if (!author) {
@@ -32,7 +31,8 @@ export function generateStaticParams() {
   return allAuthors.filter((a) => a.language === 'en').map((a) => ({ authors: a.slug.split('/') }))
 }
 
-export default async function Page({ params: { authors, locale } }: AboutProps) {
+export default async function Page({ params }: AboutProps) {
+  const { authors, locale } = await params
   const authorSlug = decodeURI(authors.join('/'))
   const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale)
   if (!author) {

@@ -3,6 +3,8 @@ import { allBlogs } from '@/lib/content.mjs'
 import { publicUrl } from './[locale]/seo'
 import { locales } from './[locale]/i18n/settings'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return locales.flatMap((locale) => {
     const base = publicUrl(locale)

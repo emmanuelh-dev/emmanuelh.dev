@@ -2,9 +2,10 @@ import ProjectList from '@/components/ProjectList'
 import { genPageMetadata } from '../seo'
 import type { LocaleTypes } from '../i18n/settings'
 
-type Props = { params: { locale: LocaleTypes } }
+type Props = { params: Promise<{ locale: LocaleTypes }> }
 
-export function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params: routeParams }: Props) {
+  const params = await routeParams
   return genPageMetadata({
     path: '/projects',
     params,
@@ -16,7 +17,8 @@ export function generateMetadata({ params }: Props) {
   })
 }
 
-export default function ProjectsPage({ params: { locale } }: Props) {
+export default async function ProjectsPage({ params }: Props) {
+  const { locale } = await params
   return (
     <div className="mx-auto max-w-3xl">
       <h1 className="page-title">

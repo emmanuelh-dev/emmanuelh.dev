@@ -19,13 +19,6 @@ export async function generateStaticParams() {
   return [{ locale: 'en' }]
 }
 
-const pixelify = localFont({
-  src: '../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2',
-  weight: '700',
-  display: 'swap',
-  variable: '--font-heading',
-})
-
 const pixel = localFont({
   src: '../../node_modules/@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2',
   weight: '400',
@@ -40,11 +33,12 @@ const space_grotesk = localFont({
   variable: '--font-space-grotesk',
 })
 
-export function generateMetadata({
-  params: { locale },
+export async function generateMetadata({
+  params,
 }: {
-  params: { locale: LocaleTypes }
-}): Metadata {
+  params: Promise<{ locale: LocaleTypes }>
+}): Promise<Metadata> {
+  const { locale } = await params
   const title = maintitle[locale]
   const description = maindescription[locale]
   const images = [`/static/images/portfolio-${locale}.png`]
@@ -78,13 +72,14 @@ export function generateMetadata({
   }
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-  params: { locale },
+  params,
 }: {
   children: React.ReactNode
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: LocaleTypes }>
 }) {
+  const { locale } = await params
   const authors = siteMetadata.multiauthors
     ? allAuthors
         .filter((author) => author.language === locale)
@@ -101,7 +96,7 @@ export default function RootLayout({
     <html
       lang={locale}
       dir={dir(locale)}
-      className={`${space_grotesk.variable} ${pixel.variable} ${pixelify.variable} [scrollbar-gutter:stable] motion-safe:scroll-smooth`}
+      className={`${space_grotesk.variable} ${pixel.variable} [scrollbar-gutter:stable] motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />

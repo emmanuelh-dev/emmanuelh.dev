@@ -5,10 +5,11 @@ import { LocaleTypes } from '../i18n/settings'
 import { fallbackLng } from '../i18n/locales'
 
 type BlogPageProps = {
-  params: { locale: LocaleTypes }
+  params: Promise<{ locale: LocaleTypes }>
 }
 
-export function generateMetadata({ params: { locale } }: BlogPageProps) {
+export async function generateMetadata({ params }: BlogPageProps) {
+  const { locale } = await params
   return genPageMetadata({
     path: '/blog',
     title: locale === 'es' ? 'Blog de desarrollo de software' : 'Software development blog',
@@ -20,7 +21,8 @@ export function generateMetadata({ params: { locale } }: BlogPageProps) {
   })
 }
 
-export default function BlogPage({ params: { locale } }: BlogPageProps) {
+export default async function BlogPage({ params }: BlogPageProps) {
+  const { locale } = await params
   const posts = allBlogs.filter((p) => p.language === locale)
   const base = locale === fallbackLng ? '' : '/' + locale
   return (
@@ -38,7 +40,7 @@ export default function BlogPage({ params: { locale } }: BlogPageProps) {
                 timeZone: 'UTC',
               })}
             </time>
-            <h2 className="mt-1 text-[2rem] leading-none">
+            <h2 className="mt-1 font-sans text-[2rem] font-bold leading-tight">
               <Link
                 className="hover:text-primary-500 hover:underline dark:hover:text-primary-400"
                 href={base + '/blog/' + post.slug}

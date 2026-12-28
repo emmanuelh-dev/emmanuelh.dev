@@ -10,12 +10,11 @@ import { notFound } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { ScrollArea } from '@/components/ui/scroll-area'
 interface BlogPageProps {
-  params: { slug: string[]; locale: LocaleTypes }
+  params: Promise<{ slug: string[]; locale: LocaleTypes }>
 }
 
-export async function generateMetadata({
-  params: { slug, locale },
-}: BlogPageProps): Promise<Metadata | undefined> {
+export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata | undefined> {
+  const { slug, locale } = await params
   const dslug = decodeURI(slug.join('/'))
   const post = allBlogs.find((p) => !p.draft && p.slug === dslug && p.language === locale)
   if (!post) {
@@ -66,7 +65,8 @@ export const generateStaticParams = async () => {
   return paths
 }
 
-export default async function Page({ params: { slug, locale } }: BlogPageProps) {
+export default async function Page({ params }: BlogPageProps) {
+  const { slug, locale } = await params
   const dslug = decodeURI(slug.join('/'))
   const post = allBlogs.find((p) => !p.draft && p.slug === dslug && p.language === locale)
   if (!post) {
