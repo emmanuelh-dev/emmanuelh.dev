@@ -6,10 +6,10 @@ draft: false
 authors: ['default']
 language: es
 summary: 'Una comparación de la arquitectura, estabilidad, comunidad y costos de mantenimiento de Baileys y Whatsmeow para decidir si migrar a Go o conservar un fork de Baileys.'
-images: ['/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada.webp']
+images: ['/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada-aqua.webp']
 ---
 
-<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada.webp" alt="Baileys en Node.js y TypeScript frente a Whatsmeow en Go, conectados a un mismo sistema de mensajería" width={1439} height={810} loading="eager" fetchPriority="high" className="h-auto w-full rounded-lg" />
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada-aqua.webp" alt="Baileys en Node.js y TypeScript frente a Whatsmeow en Go, conectados a un mismo sistema de mensajería" width={1439} height={810} loading="eager" fetchPriority="high" className="h-auto w-full rounded-lg" />
 
 Cuando una aplicación depende de WhatsApp para atender clientes, el problema no es únicamente cuántas conexiones puede mantener un servidor. Es saber si un mensaje realmente llegó, si pudo descifrarse y si terminó registrado en el sistema.
 
@@ -50,7 +50,7 @@ WhatsApp
     -> Aplicación
 ```
 
-<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/flujo-mensajes.webp" alt="Flujo simplificado desde WhatsApp mediante WebSocket, descifrado, eventos, persistencia y aplicación" width={1440} height={413} loading="lazy" className="h-auto w-full rounded-lg" />
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/flujo-mensajes-aqua.webp" alt="Flujo simplificado desde WhatsApp mediante WebSocket, descifrado, eventos, persistencia y aplicación" width={1440} height={413} loading="lazy" className="h-auto w-full rounded-lg" />
 
 *Flujo conceptual de recepción de mensajes, ilustración generada con IA.*
 
@@ -66,7 +66,7 @@ Go puede ofrecer ventajas operativas, sobre todo en un sistema con muchas sesion
 
 ## Estabilidad: conectado no significa operativo
 
-<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/estabilidad-reintentos.webp" alt="Una conexión activa puede coexistir con un mensaje que falla durante el procesamiento y necesita recuperarse mediante reintentos antes de persistirlo" width={1440} height={413} loading="lazy" className="h-auto w-full rounded-lg" />
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/estabilidad-reintentos-aqua.webp" alt="Una conexión activa puede coexistir con un mensaje que falla durante el procesamiento y necesita recuperarse mediante reintentos antes de persistirlo" width={1440} height={413} loading="lazy" className="h-auto w-full rounded-lg" />
 
 *Ilustración conceptual de la diferencia entre una conexión activa y una entrega recuperable.*
 
