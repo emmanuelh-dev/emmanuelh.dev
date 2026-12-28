@@ -19,6 +19,13 @@ export async function generateStaticParams() {
   return [{ locale: 'en' }]
 }
 
+const pixelify = localFont({
+  src: '../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2',
+  weight: '700',
+  display: 'swap',
+  variable: '--font-heading',
+})
+
 const pixel = localFont({
   src: '../../node_modules/@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2',
   weight: '400',
@@ -94,7 +101,7 @@ export default function RootLayout({
     <html
       lang={locale}
       dir={dir(locale)}
-      className={`${space_grotesk.variable} ${pixel.variable} [scrollbar-gutter:stable] motion-safe:scroll-smooth`}
+      className={`${space_grotesk.variable} ${pixel.variable} ${pixelify.variable} [scrollbar-gutter:stable] motion-safe:scroll-smooth`}
       suppressHydrationWarning
     >
       <link rel="apple-touch-icon" sizes="180x180" href="/static/favicons/apple-touch-icon.png" />

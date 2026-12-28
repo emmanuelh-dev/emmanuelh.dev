@@ -40,6 +40,13 @@
 }
 
 @layer components {
+  main :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-heading), sans-serif;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+
   .atelier {
     --sky-height: calc(var(--header-height) + clamp(3.5rem, 7vw, 8rem));
     --desk-fade: clamp(1.25rem, 3vw, 3rem);
@@ -273,6 +280,6 @@
   }
 
   .page-title {
-    @apply mb-6 font-[family-name:var(--font-pixel)] text-5xl leading-none;
+    @apply mb-6 text-5xl leading-none;
   }
 }
