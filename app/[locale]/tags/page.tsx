@@ -35,7 +35,7 @@ export default async function Page({ params }: TagsProps) {
         {tagKeys.length === 0 && 'No tags found.'}
         {sortedTags.map((tag) => (
           <details key={tag} className="mb-2 mr-5 mt-2">
-            <summary className="cursor-pointer text-sm font-medium uppercase text-primary-500">
+            <summary className="cursor-pointer text-sm font-medium uppercase text-primary-500 dark:text-primary-400">
               {tag.split('-').join(' ')} ({tagCounts[tag]})
             </summary>
             <ul className="max-w-md">

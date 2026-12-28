@@ -38,7 +38,7 @@ export const PostSeriesBox = ({ data }: PostSeriesProps) => {
                 <span>{p.title}</span>
               ) : (
                 <Link
-                  className="transition-colors duration-200 ease-in-out hover:text-primary-500 dark:hover:text-primary-500"
+                  className="transition-colors duration-200 ease-in-out hover:text-primary-500 dark:hover:text-primary-400"
                   href={`/${locale}/blog/${p.slug}`}
                 >
                   {p.title}

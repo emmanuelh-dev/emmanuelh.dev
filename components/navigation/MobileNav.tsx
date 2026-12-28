@@ -118,7 +118,7 @@ const MobileNav = ({ authors }: { authors: NavAuthor[] }) => {
                   className={`transition-transform duration-300 ${accordionOpen ? 'rotate-180' : ''}`}
                 >
                   <ChevronDownIcon
-                    className={`h-5 w-5 ${accordionOpen ? 'text-primary-500' : ''}`}
+                    className={`h-5 w-5 ${accordionOpen ? 'text-primary-500 dark:text-primary-400' : ''}`}
                   />
                 </span>
               </button>
