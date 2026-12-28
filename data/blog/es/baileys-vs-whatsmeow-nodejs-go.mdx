@@ -6,7 +6,10 @@ draft: false
 authors: ['default']
 language: es
 summary: 'Una comparación de la arquitectura, estabilidad, comunidad y costos de mantenimiento de Baileys y Whatsmeow para decidir si migrar a Go o conservar un fork de Baileys.'
+images: ['/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada.webp']
 ---
+
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/portada.webp" alt="Baileys en Node.js y TypeScript frente a Whatsmeow en Go, conectados a un mismo sistema de mensajería" width={1439} height={810} loading="eager" fetchPriority="high" className="h-auto w-full rounded-lg" />
 
 Cuando una aplicación depende de WhatsApp para atender clientes, el problema no es únicamente cuántas conexiones puede mantener un servidor. Es saber si un mensaje realmente llegó, si pudo descifrarse y si terminó registrado en el sistema.
 
@@ -47,6 +50,10 @@ WhatsApp
     -> Aplicación
 ```
 
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/flujo-mensajes.webp" alt="Flujo simplificado desde WhatsApp mediante WebSocket, descifrado, eventos, persistencia y aplicación" width={1439} height={810} loading="lazy" className="h-auto w-full rounded-lg" />
+
+*Flujo conceptual de recepción de mensajes, ilustración generada con IA.*
+
 Cada transición puede fallar. Cambiar de Node.js a Go no elimina automáticamente ninguno de esos puntos.
 
 Baileys expone un modelo de eventos que deja a la integración decisiones importantes sobre autenticación, almacenamiento y reconexión. Su [documentación de configuración](https://github.com/WhiskeySockets/baileys.wiki-site/blob/main/docs/socket/configuration.md) explica la necesidad de implementar un almacenamiento adecuado y la función `getMessage`, que participa en la recuperación de mensajes para reintentos. Además, [messages.upsert](https://github.com/WhiskeySockets/baileys.wiki-site/blob/main/docs/socket/receiving-updates.md) puede contener varios mensajes: procesar solamente el primero o ignorar todos los eventos de sincronización puede provocar pérdidas en la aplicación aunque la biblioteca haya recibido los datos.
@@ -58,6 +65,10 @@ Esto último es interesante para diseñar una recepción durable. Sin embargo, n
 Go puede ofrecer ventajas operativas, sobre todo en un sistema con muchas sesiones concurrentes. Pero no podemos deducir una reducción concreta de RAM, CPU o pérdidas sin medir las dos implementaciones bajo las mismas condiciones.
 
 ## Estabilidad: conectado no significa operativo
+
+<Image src="/static/images/blog/baileys-vs-whatsmeow-nodejs-go/estabilidad-reintentos.webp" alt="Una conexión activa puede coexistir con un mensaje que falla durante el procesamiento y necesita recuperarse mediante reintentos antes de persistirlo" width={1439} height={810} loading="lazy" className="h-auto w-full rounded-lg" />
+
+*Ilustración conceptual de la diferencia entre una conexión activa y una entrega recuperable.*
 
 En febrero de 2026, un usuario reportó en [Baileys #2363](https://github.com/WhiskeySockets/Baileys/issues/2363) que, con alrededor de 20 sesiones multidispositivo y una dependencia basada en un fork, algunos eventos de llegada tardaban hasta 20 minutos o no aparecían. No registraba errores en ese escenario. El reporte no demuestra que todas las versiones oficiales tengan ese defecto, pero ilustra el tipo de fallo que más me preocupa.
 
