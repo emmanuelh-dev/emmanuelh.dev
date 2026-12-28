@@ -19,12 +19,12 @@ export default function Atelier() {
             >
               {index === 1 && (
                 <g className="atelier-stars" fill="#a7e0ff">
-                  <path d="M25 -6h1v1h-1zM239 6h1v1h-1zM418 -3h1v1h-1z" />
-                  <path d="M58 10h1v1h-1zM255 -4h1v1h-1zM446 -6h1v1h-1z" />
-                  <path d="M98 1h1v1h-1zM284 2h1v1h-1zM450 16h1v1h-1z" />
-                  <path d="M149 6h1v1h-1zM331 -5h1v1h-1z" />
-                  <path d="M168 -8h1v1h-1zM356 8h1v1h-1z" />
-                  <path d="M207 13h1v1h-1zM403 13h1v1h-1z" />
+                  <path d="M25 -6h1v1h-1zM122 -5h1v1h-1zM239 6h1v1h-1zM418 -3h1v1h-1z" />
+                  <path d="M58 10h1v1h-1zM305 -1h1v1h-1zM255 -4h1v1h-1zM446 -6h1v1h-1z" />
+                  <path d="M98 1h1v1h-1zM388 -5h1v1h-1zM284 2h1v1h-1zM450 16h1v1h-1z" />
+                  <path d="M149 6h1v1h-1zM66 -3h1v1h-1zM331 -5h1v1h-1z" />
+                  <path d="M168 -8h1v1h-1zM221 -6h1v1h-1zM463 4h1v1h-1zM356 8h1v1h-1z" />
+                  <path d="M207 13h1v1h-1zM365 -2h1v1h-1zM187 3h1v1h-1zM403 13h1v1h-1z" />
                 </g>
               )}
               <defs>
@@ -87,12 +87,12 @@ export default function Atelier() {
                 <path fill={index ? '#287ddd' : '#ff9b5a'} d="M0 24h480v6H0z" />
                 {index === 1 && (
                   <g className="atelier-stars" fill="#99cfff">
-                    <path d="M167 0h1v1h-1zM183 2h1v1h-1zM117 6h1v1h-1zM51 10h1v1h-1zM18 12h1v1h-1zM233 15h1v1h-1z" />
-                    <path d="M216 0h1v1h-1zM232 2h1v1h-1zM414 7h1v1h-1zM100 10h1v1h-1zM67 12h1v1h-1zM282 15h1v1h-1z" />
-                    <path d="M265 0h1v1h-1zM382 3h1v1h-1zM133 8h1v1h-1zM149 10h1v1h-1zM217 13h1v1h-1zM200 17h1v1h-1z" />
-                    <path d="M366 1h1v1h-1zM101 4h1v1h-1zM283 9h1v1h-1zM250 11h1v1h-1zM266 13h1v1h-1zM298 17h1v1h-1z" />
-                    <path d="M464 1h1v1h-1zM199 4h1v1h-1zM332 9h1v1h-1zM299 11h1v1h-1zM315 13h1v1h-1zM399 18h1v1h-1z" />
-                    <path d="M134 2h1v1h-1zM447 5h1v1h-1zM381 9h1v1h-1zM348 11h1v1h-1zM184 15h1v1h-1z" />
+                    <path d="M167 0h1v1h-1zM117 6h1v1h-1zM51 10h1v1h-1zM18 12h1v1h-1zM233 15h1v1h-1z" />
+                    <path d="M216 0h1v1h-1zM414 7h1v1h-1zM100 10h1v1h-1zM67 12h1v1h-1zM282 15h1v1h-1z" />
+                    <path d="M265 0h1v1h-1zM382 3h1v1h-1zM133 8h1v1h-1zM149 10h1v1h-1zM200 17h1v1h-1z" />
+                    <path d="M366 1h1v1h-1zM101 4h1v1h-1zM283 9h1v1h-1zM250 11h1v1h-1zM266 13h1v1h-1z" />
+                    <path d="M464 1h1v1h-1zM199 4h1v1h-1zM332 9h1v1h-1zM299 11h1v1h-1zM399 18h1v1h-1z" />
+                    <path d="M134 2h1v1h-1zM447 5h1v1h-1zM348 11h1v1h-1zM184 15h1v1h-1z" />
                   </g>
                 )}
                 <path
@@ -133,30 +133,48 @@ export default function Atelier() {
               </g>
               {index === 1 && (
                 <g className="atelier-windows motion-reduce:hidden">
-                  {/* Each group lights dark panes and covers lit panes with the building's blue. */}
+                  {/* Alternate warm lights and dark panes on the original two-pixel window grid. */}
                   <g>
-                    <path fill="#ffb059" d="M184 47h2v1h-2zM308 62h2v1h-2z" />
-                    <path fill="#344e80" d="M71 55h2v1h-2z" />
+                    <path
+                      fill="#fff3ba"
+                      d="M184 47h2v1h-2zM184 50h2v1h-2zM308 62h2v1h-2zM308 65h2v1h-2z"
+                    />
+                    <path fill="#102045" d="M71 52h2v1h-2zM71 55h2v1h-2z" />
                   </g>
                   <g>
-                    <path fill="#fff3ba" d="M227 57h2v1h-2z" />
-                    <path fill="#344e80" d="M285 44h2v1h-2zM200 58h2v1h-2z" />
+                    <path fill="#ffcb77" d="M227 57h2v1h-2zM227 60h2v1h-2zM465 63h2v1h-2z" />
+                    <path
+                      fill="#102045"
+                      d="M285 44h2v1h-2zM288 44h2v1h-2zM200 55h2v1h-2zM200 58h2v1h-2z"
+                    />
                   </g>
                   <g>
-                    <path fill="#ff8d5b" d="M168 64h2v1h-2zM254 63h2v1h-2z" />
-                    <path fill="#344e80" d="M308 53h2v1h-2z" />
+                    <path
+                      fill="#ffb059"
+                      d="M168 64h2v1h-2zM168 67h2v1h-2zM254 63h2v1h-2zM285 53h2v1h-2zM288 53h2v1h-2z"
+                    />
+                    <path fill="#102045" d="M308 53h2v1h-2zM308 59h2v1h-2z" />
                   </g>
                   <g>
-                    <path fill="#ffb059" d="M71 58h2v1h-2zM285 53h2v1h-2z" />
-                    <path fill="#14356b" d="M235 67h2v1h-2z" />
+                    <path
+                      fill="#fff3ba"
+                      d="M71 58h2v1h-2zM285 47h2v1h-2zM285 50h2v1h-2zM187 53h2v1h-2z"
+                    />
+                    <path fill="#102045" d="M235 64h2v1h-2zM235 67h2v1h-2zM465 69h2v1h-2z" />
                   </g>
                   <g>
-                    <path fill="#ffb059" d="M200 64h2v1h-2zM308 56h2v1h-2z" />
-                    <path fill="#344e80" d="M184 56h2v1h-2z" />
+                    <path
+                      fill="#ffcb77"
+                      d="M200 61h2v1h-2zM200 64h2v1h-2zM308 56h2v1h-2zM308 68h2v1h-2z"
+                    />
+                    <path fill="#102045" d="M184 56h2v1h-2zM187 56h2v1h-2zM55 59h2v1h-2z" />
                   </g>
                   <g>
-                    <path fill="#ff8d5b" d="M157 64h2v1h-2zM235 70h2v1h-2z" />
-                    <path fill="#344e80" d="M288 50h2v1h-2z" />
+                    <path
+                      fill="#ffb059"
+                      d="M157 64h2v1h-2zM235 70h2v1h-2zM184 62h2v1h-2zM187 62h2v1h-2zM465 72h2v1h-2z"
+                    />
+                    <path fill="#102045" d="M288 50h2v1h-2zM291 50h2v1h-2zM288 47h2v1h-2z" />
                   </g>
                 </g>
               )}

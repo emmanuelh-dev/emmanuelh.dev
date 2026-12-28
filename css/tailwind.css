@@ -150,7 +150,7 @@
     }
 
     .atelier-windows > g {
-      animation: window-light 17s steps(3) infinite;
+      animation: window-light 7.6s steps(5) infinite;
     }
 
     .atelier-stars path:nth-child(2),
@@ -183,7 +183,7 @@
     }
 
     .atelier-windows > g:nth-child(even) {
-      animation-duration: 23s;
+      animation-duration: 10.1s;
     }
 
     :root:not(.dark) .atelier-stars path,
@@ -257,12 +257,12 @@
 
   @keyframes window-light {
     0%,
-    52%,
+    44%,
     100% {
       opacity: 0;
     }
-    54%,
-    98% {
+    51%,
+    93% {
       opacity: 1;
     }
   }
