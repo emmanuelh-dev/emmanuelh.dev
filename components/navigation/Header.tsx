@@ -1,18 +1,18 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useParams, usePathname } from 'next/navigation'
+import { useLocale } from 'hooks/useLocale'
+import { usePathname } from 'next/navigation'
 import headerNavLinks from '@/data/headerNavLinks'
 import Image from 'next/image'
 import Link from '../mdxcomponents/Link'
 import MobileNav from './MobileNav'
 import ThemeSwitch from '../ThemeSwitch'
 import LangSwitch from '../langswitch'
-import type { LocaleTypes } from 'app/[locale]/i18n/settings'
 import type { NavAuthor } from './MobileNav'
 
 const Header = ({ authors = [] }: { authors?: NavAuthor[] }) => {
-  const { locale } = useParams<{ locale: LocaleTypes }>()
+  const locale = useLocale()
   const [home, ...links] = headerNavLinks(locale)
   const pathname = usePathname()
   const backdrop = useRef<HTMLDivElement>(null)

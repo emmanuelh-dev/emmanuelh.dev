@@ -1,6 +1,5 @@
-import TOCInline from 'pliny/ui/TOCInline'
-import Pre from 'pliny/ui/Pre'
-import BlogNewsletterForm from '../newletter/BlogNewsLetterForm'
+import type { Heading } from '@/lib/mdx'
+import Pre from './Pre'
 import type { MDXComponents } from 'mdx/types'
 import Image from './Image'
 import CustomLink from './Link'
@@ -10,11 +9,21 @@ import WebsiteEmbed from './WebsiteEmbed'
 
 export const components: MDXComponents = {
   Image,
-  TOCInline,
+  TOCInline: ({ toc, exclude }: { toc: Heading[]; exclude?: string }) => (
+    <ul>
+      {toc
+        .filter(({ value }) => value !== exclude)
+        .map(({ url, value }) => (
+          <li key={url}>
+            <a href={url}>{value}</a>
+          </li>
+        ))}
+    </ul>
+  ),
   a: CustomLink,
   pre: Pre,
   table: TableWrapper,
-  BlogNewsletterForm,
+
   Audioplayer,
   WebsiteEmbed,
 }

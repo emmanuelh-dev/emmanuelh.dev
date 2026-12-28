@@ -7,6 +7,7 @@ const WebsiteEmbed = ({ website }: EmbedPageProps) => {
     <>
       <div style={{ height: '100vh', overflow: 'hidden' }}>
         <iframe
+          title={website}
           src={`${website}`} // Replace with the URL you want to embed
           style={{ border: 'none', width: '100%', height: '100%' }}
           allowFullScreen

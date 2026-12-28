@@ -2,10 +2,9 @@
 
 import Button from './Button'
 import { useTranslation } from 'app/[locale]/i18n/client'
-import { useParams } from 'next/navigation'
-import { LocaleTypes } from 'app/[locale]/i18n/settings'
+import { useLocale } from 'hooks/useLocale'
 export default function NotFoundclient() {
-  const locale = useParams()?.locale as LocaleTypes
+  const locale = useLocale()
   const { t } = useTranslation(locale, 'notfound')
   return (
     <div className="flex flex-col items-start justify-start md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6">

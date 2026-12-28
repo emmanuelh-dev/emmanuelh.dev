@@ -1,75 +1,52 @@
-# EmmanuelHDev - Portfolio & Blog
+# emmanuelh.dev
 
-Este repositorio contiene el código fuente de mi sitio web personal, [emmanuelh.dev](https://emmanuelh.dev), construido con Next.js, Tailwind CSS e i18n para soporte multilingüe (Español e Inglés).
+Portafolio y blog de Emmanuel Díaz Leal Hernández en español e inglés. Next.js genera los archivos de publicación en `out/`. El sitio se puede alojar en cualquier servidor de archivos que resuelva las carpetas a `index.html` y use `404.html` para las rutas inexistentes.
 
-El proyecto se basa en el excelente [Tailwind Nextjs Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) de @timlrx y su adaptación i18n.
+## Desarrollo
 
-Si encuentras útil este proyecto, por favor dale una ⭐ para mostrar tu apoyo.
+Usa Node.js 22 o 24 y Bun 1.3.8. La instalación usa `bun.lock`. No se necesitan claves de servicios externos.
 
-## Características
-
-*   **Framework:** Next.js 14 (App Router)
-*   **Estilos:** Tailwind CSS
-*   **Contenido:** MDX v2
-*   **Internacionalización (i18n):** `i18next`, `react-i18next`
-*   **Comentarios:** Giscus
-*   **Búsqueda:** Kbar
-*   **SEO:** Metadatos generados automáticamente, sitemap, robots.txt
-*   **Despliegue:** Vercel
-
-## Personalizaciones y Características Adicionales
-
-(Esta sección puede ser actualizada para reflejar las características específicas implementadas en este proyecto)
-
-*   Soporte para Español como idioma principal.
-*   Configuración de metadatos y SEO adaptada.
-*   Personalización de estilos y componentes.
-*   Integración con servicios específicos (si aplica).
-
-## Configuración i18n
-
-La configuración principal para la internacionalización se encuentra en `app/[locale]/i18n`:
-
-```
-app
-  │
- [locale]
-    │
-    ├── i18n
-    │     │
-    │     ├──locales
-    │     │     │
-    │     │     ├── en
-    │     │     │   ├── about.json
-    │     │     │   │
-    │     │     │   ├── home.json
-    │     │     │   │
-    │     │     │   └── ...
-    │     │     └── es  // Directorio para español
-    │     │         ├── about.json
-    │     │         │
-    │     │         ├── home.json
-    │     │         │
-    │     │         └── ...
-    │     │
-    │     │
-    │     ├── client.ts
-    │     ├── locales.js // Define los idiomas soportados
-    │     ├── server.ts
-    │     └── settings.ts // Configuración de i18next
-    │
-    └── ...
+```sh
+bun install --frozen-lockfile
+npm run dev
 ```
 
-*   **Archivos JSON:** Contienen las traducciones para cada idioma, organizadas por página o sección (namespace). Es crucial mantener la misma estructura y claves en los archivos correspondientes para cada idioma.
-*   **`locales.js`:** Define los idiomas disponibles (`es`, `en`) y el idioma por defecto (`es`).
-*   **`settings.ts`:** Configuración central de `i18next`, incluyendo los idiomas soportados y el namespace por defecto.
-*   **`client.ts` y `server.ts`:** Exportan hooks (`useTranslation`) y funciones (`createTranslation`) para usar las traducciones en componentes del lado del cliente y del servidor, respectivamente.
-*   **`middleware.ts`:** Gestiona el enrutamiento basado en el idioma detectado en la URL, redirigiendo si es necesario y asegurando que la ruta incluya el locale correcto.
+El español se publica en `/` mediante el grupo de rutas `app/(es)`. Estas páginas reutilizan los componentes de `app/[locale]` con el idioma español. Next.js genera las rutas inglesas en `/en/`. El selector de idioma de un artículo lleva al índice del blog en el otro idioma, ya que los artículos no siempre tienen traducción.
 
-## Despliegue
+## Escribir un artículo
 
-El sitio está desplegado en [Vercel](https://vercel.com).
+1. Crea un archivo en `data/blog/es/` o `data/blog/en/`. Su ruta relativa sin la extensión `.mdx` determina la URL dentro del blog.
+2. Incluye los metadatos al principio del archivo. Usa `draft: true` para excluirlo de la publicación.
+3. Reinicia el servidor de desarrollo después de cambiar los archivos MDX. Vuelve a compilar para publicar.
+
+```mdx
+---
+title: Mi artículo
+date: '2026-01-15'
+language: es
+tags: [desarrollo]
+draft: false
+---
+
+## Introducción
+
+Texto del artículo.
+```
+
+`lib/content.mjs` lee los archivos de artículos y autores con gray-matter. `lib/mdx.ts` procesa MDX, Markdown de GitHub, encabezados e índices y resaltado de código. El MDX puede ejecutar JavaScript durante la compilación. Usa únicamente contenido de confianza.
+
+## Verificación y publicación
+
+```sh
+npm run lint
+npm run build
+npm test
+npm run serve
+```
+
+El último comando usa Python 3 para servir `out/` en el puerto 3000. Publica solo el contenido de esa carpeta. El build incluye las fuentes, las imágenes locales, los feeds RSS por idioma y etiqueta, el sitemap y robots.txt. Las cabeceras para Vercel están en `vercel.json`. En otro alojamiento, configura las cabeceras equivalentes. El contacto usa correo electrónico y el navegador carga el script externo de Umami en producción.
+
+El proyecto partió de [Tailwind Nextjs Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog) y su adaptación multilingüe.
 
 ## Licencia
 

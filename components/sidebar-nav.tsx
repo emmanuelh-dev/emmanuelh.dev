@@ -1,33 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { SidebarNavItem } from 'types/nav'
 
 import { cn } from '@/lib/utils'
-import { DocsConfig } from 'config/docs'
-
-export interface DocsSidebarNavProps {
-  config: DocsConfig
-}
-
-export function DocsSidebarNav({ config }: DocsSidebarNavProps) {
-  const pathname = usePathname()
-
-  const items = pathname?.startsWith('/charts') ? config.chartsNav : config.sidebarNav
-
-  return items.length ? (
-    <div className="w-full">
-      {items.map((item, index) => (
-        <div key={index} className={cn('pb-4')}>
-          <h4 className="mb-1 rounded-md px-2 py-1 text-sm font-semibold">{item.title}</h4>
-          {item?.items?.length && <DocsSidebarNavItems items={item.items} pathname={pathname} />}
-        </div>
-      ))}
-    </div>
-  ) : null
-}
-
 interface DocsSidebarNavItemsProps {
   items: SidebarNavItem[]
   pathname: string | null

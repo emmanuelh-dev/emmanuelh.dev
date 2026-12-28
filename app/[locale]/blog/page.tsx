@@ -1,6 +1,5 @@
 import Link from 'next/link'
-import { sortPosts } from 'pliny/utils/contentlayer'
-import { allBlogs } from 'contentlayer/generated'
+import { allBlogs } from '@/lib/content.mjs'
 import { genPageMetadata } from '../seo'
 import { LocaleTypes } from '../i18n/settings'
 import { fallbackLng } from '../i18n/locales'
@@ -22,7 +21,7 @@ export function generateMetadata({ params: { locale } }: BlogPageProps) {
 }
 
 export default function BlogPage({ params: { locale } }: BlogPageProps) {
-  const posts = sortPosts(allBlogs.filter((p) => !p.draft && p.language === locale))
+  const posts = allBlogs.filter((p) => p.language === locale)
   const base = locale === fallbackLng ? '' : '/' + locale
   return (
     <div className="mx-auto max-w-3xl pb-12">

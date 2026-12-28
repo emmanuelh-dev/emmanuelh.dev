@@ -3,10 +3,10 @@
 import siteMetadata from '@/data/siteMetadata'
 import SocialIcon from '@/components/social-icons'
 import { useState } from 'react'
-import { useParams, usePathname } from 'next/navigation'
+import { useLocale } from 'hooks/useLocale'
+import { usePathname } from 'next/navigation'
 import { useTranslation } from 'app/[locale]/i18n/client'
 import { fallbackLng, secondLng } from 'app/[locale]/i18n/locales'
-import { LocaleTypes } from 'app/[locale]/i18n/settings'
 
 type ShareProps = { title: string; description?: string; slug: string; className?: string }
 
@@ -20,7 +20,7 @@ const Share = ({ title, description, slug, className }: ShareProps) => {
     setTimeout(() => setCopied(false), 10 * 60 * 1000) // Reset copied state after 10 minutes
   }
 
-  const locale = useParams()?.locale as LocaleTypes
+  const locale = useLocale()
   const { t } = useTranslation(locale, 'common')
   const pathname = usePathname()
   const pathSegments = pathname!.split('/')

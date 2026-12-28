@@ -1,7 +1,6 @@
 import Image from '../mdxcomponents/Image'
 import Link from '../mdxcomponents/Link'
-import { useParams } from 'next/navigation'
-import { LocaleTypes } from 'app/[locale]/i18n/settings'
+import { useLocale } from 'hooks/useLocale'
 
 import { motion } from 'framer-motion'
 import { useTranslation } from 'app/[locale]/i18n/client'
@@ -19,7 +18,7 @@ interface CardProps {
 }
 
 const Card: React.FC<CardProps> = ({ title, description, imgSrc, href }) => {
-  const locale = useParams()?.locale as LocaleTypes
+  const locale = useLocale()
   const { t } = useTranslation(locale, 'projects')
   return (
     <motion.div

@@ -1,9 +1,8 @@
-"use client";
+'use client'
 
-import { useParams } from 'next/navigation';
-import { LocaleTypes } from 'app/[locale]/i18n/settings';
+import { useParams } from 'next/navigation'
+import { fallbackLng, secondLng } from 'app/[locale]/i18n/locales'
 
-export const useLocale = (): LocaleTypes | undefined => {
-  const params = useParams();
-  return params?.locale as LocaleTypes;
-};
+export function useLocale() {
+  return useParams()?.locale === secondLng ? secondLng : fallbackLng
+}

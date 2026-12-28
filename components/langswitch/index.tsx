@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useMemo } from 'react'
-import { usePathname, useParams, useRouter } from 'next/navigation'
+import { useLocale } from 'hooks/useLocale'
+import { usePathname, useRouter } from 'next/navigation'
 import { useOuterClick } from '../util/useOuterClick'
-import { useTagStore } from '@/components/util/useTagStore'
 import { fallbackLng } from 'app/[locale]/i18n/locales'
 import { locales } from 'app/[locale]/i18n/settings'
 import {
@@ -17,24 +17,27 @@ import { ChevronDownIcon } from './icon'
 
 const LangSwitch = () => {
   const pathname = usePathname()
-  const params = useParams()
-  const locale = (params.locale as string) || ''
+  const locale = useLocale()
   const router = useRouter()
-  const setSelectedTag = useTagStore((state) => state.setSelectedTag)
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
   const menubarRef = useRef<HTMLDivElement>(null)
   useOuterClick(menubarRef, () => setIsMenuOpen(false))
 
   const handleLinkClick = useCallback(
     (newLocale: string) => {
-      setSelectedTag('')
       const prefix = newLocale === fallbackLng ? '' : `/${newLocale}`
       const route = locale === fallbackLng ? pathname : pathname.slice(locale.length + 1)
-      const resolvedUrl = prefix + (route === '/' ? '' : route) || '/'
+      // Slugs are language-specific. The other language may have no matching article.
+      const target = route.startsWith('/blog/')
+        ? '/blog'
+        : route.startsWith('/about/')
+          ? '/'
+          : route
+      const resolvedUrl = prefix + (target === '/' ? '' : target) || '/'
       router.push(resolvedUrl + window.location.search + window.location.hash)
       setIsMenuOpen(false)
     },
-    [locale, pathname, router, setSelectedTag]
+    [locale, pathname, router]
   )
 
   const currentLocale = useMemo(() => locale.charAt(0).toUpperCase() + locale.slice(1), [locale])

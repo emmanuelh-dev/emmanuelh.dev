@@ -8,7 +8,6 @@
     "strict": false,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
-    "composite": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "node",
@@ -23,7 +22,7 @@
       "@/css/*": ["css/*"],
       "@/lib/*": ["lib/*"],
       "@/docs/*": ["docs/*"],
-      "contentlayer/generated": ["./.contentlayer/generated"]
+      "@/lib/*": ["lib/*"]
     },
     "plugins": [
       {
@@ -39,8 +38,7 @@
     "**/*.ts",
     "**/*.tsx",
     "**/*.json",
-    ".contentlayer/generated",
-    ".contentlayer/generated/**/*.json",
+    "lib/**/*.mjs",
     ".next/types/**/*.ts"
   ],
   "exclude": ["node_modules"]

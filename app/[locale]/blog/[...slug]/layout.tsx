@@ -2,8 +2,7 @@ import { DocsSidebarNavItems } from '@/components/sidebar-nav'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { fallbackLng } from '../../i18n/locales'
 import { LocaleTypes } from '../../i18n/settings'
-import { allCoreContent, sortPosts } from 'pliny/utils/contentlayer'
-import { allBlogs } from 'contentlayer/generated'
+import { allBlogs } from '@/lib/content.mjs'
 
 export default function DocsLayout({
   children,
@@ -12,9 +11,7 @@ export default function DocsLayout({
   children: React.ReactNode
   params: { locale: LocaleTypes }
 }) {
-  const sortedCoreContents = allCoreContent(
-    sortPosts(allBlogs.filter((p) => !p.draft && p.language === locale))
-  )
+  const sortedCoreContents = allBlogs.filter((p) => p.language === locale)
   const items = sortedCoreContents.map((post) => ({
     title: post.title,
     href: `${locale === fallbackLng ? '' : '/' + locale}/blog/${post.slug}`,

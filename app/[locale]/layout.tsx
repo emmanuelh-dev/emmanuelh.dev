@@ -1,6 +1,6 @@
 import 'css/tailwind.css'
-import { Jersey_15, Space_Grotesk } from 'next/font/google'
-import { allAuthors } from 'contentlayer/generated'
+import localFont from 'next/font/local'
+import { allAuthors } from '@/lib/content.mjs'
 import Header from '@/components/navigation/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/navigation/Footer'
@@ -9,25 +9,26 @@ import { maintitle, maindescription } from '@/data/localeMetadata'
 import { publicUrl } from './seo'
 import { Metadata } from 'next'
 import { dir } from 'i18next'
-import { LocaleTypes, locales } from './i18n/settings'
+import { LocaleTypes } from './i18n/settings'
 import TwSizeIndicator from '@/components/helper/TwSizeIndicator'
 import { ThemeProviders } from './theme-providers'
 
 export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return locales.map((locale) => ({ locale }))
+  return [{ locale: 'en' }]
 }
 
-const pixel = Jersey_15({
+const pixel = localFont({
+  src: '../../node_modules/@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2',
   weight: '400',
-  subsets: ['latin'],
   variable: '--font-pixel',
   display: 'swap',
 })
 
-const space_grotesk = Space_Grotesk({
-  subsets: ['latin'],
+const space_grotesk = localFont({
+  src: '../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2',
+  weight: '300 700',
   display: 'swap',
   variable: '--font-space-grotesk',
 })
@@ -101,7 +102,11 @@ export default function RootLayout({
       <link rel="manifest" href="/static/favicons/site.webmanifest" />
       <meta name="msapplication-TileColor" content="#1052BA" />
       <meta name="theme-color" content="#fffcf7" />
-      <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        href={locale === 'es' ? '/feed.xml' : '/en/feed.xml'}
+      />
       <body className="bg-paper text-slate-950 antialiased [container-type:inline-size] dark:bg-primary-950 dark:text-slate-100">
         <TwSizeIndicator />
         <ThemeProviders>

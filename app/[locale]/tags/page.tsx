@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
-import Tag from '@/components/tag'
-import tagData from 'app/[locale]/tag-data.json' with { type: 'json' }
+import Link from 'next/link'
+import { slug } from 'github-slugger'
+import { allBlogs, countTags } from '@/lib/content.mjs'
 import { genPageMetadata } from 'app/[locale]/seo'
 import { LocaleTypes } from '../i18n/settings'
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params: { locale } }: TagsProps): Promi
 }
 
 export default function Page({ params: { locale } }: TagsProps) {
-  const tagCounts = tagData[locale]
+  const tagCounts = countTags(locale)
   const tagKeys = Object.keys(tagCounts)
   const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
 
@@ -31,12 +32,27 @@ export default function Page({ params: { locale } }: TagsProps) {
       <div className="flex flex-wrap">
         {tagKeys.length === 0 && 'No tags found.'}
         {sortedTags.map((tag) => (
-          <div key={tag} className="mb-2 mr-5 mt-2">
-            <Tag text={tag} />
-            <span className="-ml-2 text-sm font-semibold uppercase text-gray-600 dark:text-gray-300">
-              {`(${tagCounts[tag]})`}
-            </span>
-          </div>
+          <details key={tag} className="mb-2 mr-5 mt-2">
+            <summary className="cursor-pointer text-sm font-medium uppercase text-primary-500">
+              {tag.split('-').join(' ')} ({tagCounts[tag]})
+            </summary>
+            <ul className="max-w-md">
+              {allBlogs
+                .filter(
+                  (post) => post.language === locale && post.tags.some((t) => slug(t) === tag)
+                )
+                .map((post) => (
+                  <li key={post.slug}>
+                    <Link
+                      className="underline"
+                      href={(locale === 'es' ? '' : '/en') + '/blog/' + post.slug}
+                    >
+                      {post.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </details>
         ))}
       </div>
     </div>

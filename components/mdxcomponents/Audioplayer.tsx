@@ -1,20 +1,9 @@
-'use client'
+type AudioProps = { src: string; captions: string; language: string }
 
-import AudioPlayer from 'react-h5-audio-player'
-import 'react-h5-audio-player/lib/styles.css'
-// import 'react-h5-audio-player/lib/styles.less' Use LESS
-// import 'react-h5-audio-player/src/styles.scss' Use SASS
-
-type AudioplayerProps = {
-  src: string
-}
-
-const Audioplayer = ({ src }: AudioplayerProps) => {
+export default function Audioplayer({ src, captions, language }: AudioProps) {
   return (
-    <div>
-      <AudioPlayer className="rounded-md" src={src} />
-    </div>
+    <audio controls preload="metadata" src={src} className="w-full">
+      <track kind="captions" src={captions} srcLang={language} default />
+    </audio>
   )
 }
-
-export default Audioplayer

@@ -3,8 +3,7 @@
 import Link from 'next/link'
 import { Card, CardHeader, CardTitle, CardContent } from './seriesCard'
 import { useTranslation } from 'app/[locale]/i18n/client'
-import { useParams } from 'next/navigation'
-import { LocaleTypes } from 'app/[locale]/i18n/settings'
+import { useLocale } from 'hooks/useLocale'
 
 export type PostSeriesProps = {
   data: any
@@ -12,7 +11,7 @@ export type PostSeriesProps = {
 
 export const PostSeriesBox = ({ data }: PostSeriesProps) => {
   const currentIndex = data.posts.findIndex((post: { isCurrent: any }) => post.isCurrent) + 1
-  const locale = useParams()?.locale as LocaleTypes
+  const locale = useLocale()
   const { t } = useTranslation(locale, 'common')
 
   return (

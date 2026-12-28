@@ -5,9 +5,8 @@ import Image from 'next/image'
 import Link from '../mdxcomponents/Link'
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
-import { useParams } from 'next/navigation'
+import { useLocale } from 'hooks/useLocale'
 import { useTranslation } from 'app/[locale]/i18n/client'
-import type { LocaleTypes } from 'app/[locale]/i18n/settings'
 
 export type NavAuthor = {
   name: string
@@ -31,7 +30,7 @@ export function ChevronDownIcon({ className, ...props }: SVGProps<SVGSVGElement>
 }
 
 const MobileNav = ({ authors }: { authors: NavAuthor[] }) => {
-  const locale = useParams()?.locale as LocaleTypes
+  const locale = useLocale()
   const lang = locale || siteMetadata.language
   const { t } = useTranslation(lang, 'common')
 

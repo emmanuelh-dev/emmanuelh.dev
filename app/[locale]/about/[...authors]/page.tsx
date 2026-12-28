@@ -1,12 +1,11 @@
 import { Metadata } from 'next'
-import { Authors, allAuthors } from 'contentlayer/generated'
-import { MDXLayoutRenderer } from 'pliny/mdx-components'
+import { allAuthors } from '@/lib/content.mjs'
+import { renderMdx } from '@/lib/mdx'
 import AuthorLayout from '@/layouts/AuthorLayout'
-import { coreContent } from 'pliny/utils/contentlayer'
 import { genPageMetadata } from 'app/[locale]/seo'
 import { createTranslation } from 'app/[locale]/i18n/server'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
-import { notFound, redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 type AboutProps = {
   params: { authors: string[]; locale: LocaleTypes }
@@ -16,7 +15,7 @@ export async function generateMetadata({
   params: { authors, locale },
 }: AboutProps): Promise<Metadata | undefined> {
   const authorSlug = decodeURI(authors.join('/'))
-  const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale) as Authors
+  const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale)
   if (!author) {
     return
   }
@@ -29,20 +28,21 @@ export async function generateMetadata({
   })
 }
 
+export function generateStaticParams() {
+  return allAuthors.filter((a) => a.language === 'en').map((a) => ({ authors: a.slug.split('/') }))
+}
+
 export default async function Page({ params: { authors, locale } }: AboutProps) {
   const authorSlug = decodeURI(authors.join('/'))
-  const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale) as Authors
+  const author = allAuthors.find((a) => a.slug === authorSlug && a.language === locale)
   if (!author) {
-    if (locale === 'es' && allAuthors.some((a) => a.language === 'en' && a.slug === authorSlug)) {
-      redirect(`/en/about/${authorSlug}`)
-    }
     return notFound()
   }
-  const mainContent = coreContent(author)
+  const { Content } = await renderMdx(author.content)
 
   return (
-    <AuthorLayout params={{ locale: locale }} content={mainContent}>
-      <MDXLayoutRenderer code={author.body.code} />
+    <AuthorLayout params={{ locale: locale }} content={author}>
+      <Content />
     </AuthorLayout>
   )
 }

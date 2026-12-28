@@ -1,13 +1,12 @@
 import 'css/prism.css'
-import 'katex/dist/katex.css'
 import { publicUrl } from '../../seo'
 import { Metadata } from 'next'
 import { components } from '@/components/mdxcomponents'
-import { MDXLayoutRenderer } from 'pliny/mdx-components'
-import { allBlogs } from 'contentlayer/generated'
+import { renderMdx } from '@/lib/mdx'
+import { allBlogs } from '@/lib/content.mjs'
 import siteMetadata from '@/data/siteMetadata'
 import { maintitle } from '@/data/localeMetadata'
-import { notFound, redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { LocaleTypes } from 'app/[locale]/i18n/settings'
 import { ScrollArea } from '@/components/ui/scroll-area'
 interface BlogPageProps {
@@ -61,7 +60,9 @@ export async function generateMetadata({
 }
 
 export const generateStaticParams = async () => {
-  const paths = allBlogs.filter((p) => !p.draft).map((p) => ({ slug: p.slug.split('/') }))
+  const paths = allBlogs
+    .filter((p) => !p.draft && p.language === 'en')
+    .map((p) => ({ slug: p.slug.split('/') }))
   return paths
 }
 
@@ -69,17 +70,18 @@ export default async function Page({ params: { slug, locale } }: BlogPageProps) 
   const dslug = decodeURI(slug.join('/'))
   const post = allBlogs.find((p) => !p.draft && p.slug === dslug && p.language === locale)
   if (!post) {
-    if (
-      locale === 'es' &&
-      allBlogs.some((p) => p.language === 'en' && !p.draft && p.slug === dslug)
-    ) {
-      redirect(`/en/blog/${dslug}`)
-    }
     return notFound()
   }
 
+  const { Content, toc } = await renderMdx(post.content)
   const jsonLd = {
-    ...post.structuredData,
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    datePublished: post.date,
+    dateModified: post.lastmod || post.date,
+    description: post.summary,
+    image: (Array.isArray(post.images) ? post.images[0] : post.images) || siteMetadata.socialBanner,
     url: publicUrl(locale, '/blog/' + dslug),
     author: { '@type': 'Person', name: siteMetadata.author },
   }
@@ -106,7 +108,7 @@ export default async function Page({ params: { slug, locale } }: BlogPageProps) 
             <p className="text-xl text-slate-600 dark:text-slate-300">{post.summary}</p>
           </div>
         </div>
-        <MDXLayoutRenderer code={post.body.code} components={components} toc={post.toc} />
+        <Content components={components} toc={toc} />
       </div>
       <div className="hidden text-sm xl:block">
         <aside className="sticky top-10 -mt-10 h-[calc(100vh-3.5rem)] pt-4">
@@ -115,12 +117,11 @@ export default async function Page({ params: { slug, locale } }: BlogPageProps) 
               {locale === 'es' ? 'Contenido' : 'Table of contents'}
             </h2>
             <ul className="pl-4">
-              {Array.isArray(post.toc) &&
-                post.toc.map(({ value, url }) => (
-                  <li key={url} className="mt-2">
-                    <a href={url}>{value}</a>
-                  </li>
-                ))}
+              {toc.map(({ value, url }) => (
+                <li key={url} className="mt-2">
+                  <a href={url}>{value}</a>
+                </li>
+              ))}
             </ul>
           </ScrollArea>
         </aside>
