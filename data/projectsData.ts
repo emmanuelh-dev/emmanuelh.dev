@@ -2,6 +2,22 @@ import siteMetadata from './siteMetadata'
 
 const projectsData = [
   {
+    id: 'evolution',
+    title: 'Evolution API',
+    stack: 'TypeScript · Bun · PostgreSQL',
+    href: siteMetadata.github + '/evolution-api',
+    es: 'Adapté Evolution API 2.3.7 para pedir el historial de un chat, recibir ediciones y entregar imágenes por webhook aunque falle el almacenamiento en S3.',
+    en: 'I extended Evolution API 2.3.7 to request chat history, receive message edits and deliver images via webhooks even when S3 storage fails.',
+  },
+  {
+    id: 'baileys',
+    title: 'Baileys',
+    stack: 'TypeScript · WhatsApp',
+    href: siteMetadata.github + '/Baileys',
+    es: 'Corregí la recepción de estados y ediciones en dispositivos vinculados. Cada solicitud de historial se entrega por separado de la sincronización inicial.',
+    en: 'I fixed status acknowledgements and message edits on linked devices. Requested history arrives separately from the initial sync.',
+  },
+  {
     id: 'billing',
     title: 'Traccar Billing',
     stack: 'Go · SQLite · PostgreSQL',
